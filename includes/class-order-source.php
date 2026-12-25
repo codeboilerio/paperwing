@@ -2,10 +2,10 @@
 /**
  * Builds the EN 16931 model from a WooCommerce order.
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
-namespace Einvoy;
+namespace Paperwing;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,7 +21,7 @@ class Order_Source {
 	 * @return string
 	 */
 	public static function buyer_vat( $order ) {
-		$vat = (string) $order->get_meta( '_billing_einvoy_vat_id' );
+		$vat = (string) $order->get_meta( '_billing_paperwing_vat_id' );
 		if ( '' === $vat ) {
 			// Read the keys other VAT plugins use, so existing orders still work.
 			foreach ( array( '_billing_vat_number', '_vat_number', '_billing_vat', 'vat_number', '_billing_eu_vat_number' ) as $key ) {
@@ -37,7 +37,7 @@ class Order_Source {
 		 * @param string    $vat   VAT ID.
 		 * @param \WC_Order $order Order.
 		 */
-		return Endpoint::clean_vat( (string) apply_filters( 'einvoy_buyer_vat_id', $vat, $order ) );
+		return Endpoint::clean_vat( (string) apply_filters( 'paperwing_buyer_vat_id', $vat, $order ) );
 	}
 
 	/**
@@ -84,7 +84,7 @@ class Order_Source {
 		$m['paid'] = $paid;
 		if ( $paid ) {
 			// Terms like "payable within 14 days" contradict an amount due of zero.
-			$m['payment_terms'] = __( 'Paid in full. Thank you.', 'einvoy' );
+			$m['payment_terms'] = __( 'Paid in full. Thank you.', 'paperwing' );
 		}
 		if ( ! $paid && (int) $s['due_days'] > 0 ) {
 			$m['due_date'] = gmdate( 'Y-m-d', strtotime( $date . ' +' . (int) $s['due_days'] . ' days' ) );
@@ -141,7 +141,7 @@ class Order_Source {
 			$m['lines'][]       = array(
 				'id'        => (string) $item->get_id(),
 				/* translators: %s: shipping method name. */
-				'name'      => sprintf( __( 'Shipping: %s', 'einvoy' ), wp_strip_all_tags( $item->get_name() ) ),
+				'name'      => sprintf( __( 'Shipping: %s', 'paperwing' ), wp_strip_all_tags( $item->get_name() ) ),
 				'quantity'  => 1,
 				'net_cents' => $sign * Model::cents( $item->get_total() ),
 				'category'  => $cat,
@@ -198,7 +198,7 @@ class Order_Source {
 				$gross        = Model::cents( abs( (float) $refund->get_amount() ) );
 				$m['lines'][] = array(
 					'id'        => (string) $refund->get_id(),
-					'name'      => '' !== trim( (string) $refund->get_reason() ) ? wp_strip_all_tags( $refund->get_reason() ) : __( 'Refund', 'einvoy' ),
+					'name'      => '' !== trim( (string) $refund->get_reason() ) ? wp_strip_all_tags( $refund->get_reason() ) : __( 'Refund', 'paperwing' ),
 					'quantity'  => 1,
 					'net_cents' => (int) round( $gross / ( 1 + (float) $main[1] / 100 ) ),
 					'category'  => $main[0],
@@ -210,7 +210,7 @@ class Order_Source {
 		$note = trim( (string) $order->get_customer_note() );
 		if ( '' !== $note ) {
 			/* translators: %s: customer's note. */
-			$m['note'] = sprintf( __( 'Customer note: %s', 'einvoy' ), $note );
+			$m['note'] = sprintf( __( 'Customer note: %s', 'paperwing' ), $note );
 		}
 
 		/**
@@ -219,7 +219,7 @@ class Order_Source {
 		 * @param array     $m     Model input.
 		 * @param \WC_Order $order Order.
 		 */
-		return apply_filters( 'einvoy_order_model', $m, $order );
+		return apply_filters( 'paperwing_order_model', $m, $order );
 	}
 
 	/**
@@ -233,7 +233,7 @@ class Order_Source {
 		$person  = trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() );
 		$vat     = self::buyer_vat( $order );
 		$email   = (string) $order->get_billing_email();
-		$ep      = Endpoint::parse( (string) $order->get_meta( '_billing_einvoy_peppol_id' ) );
+		$ep      = Endpoint::parse( (string) $order->get_meta( '_billing_paperwing_peppol_id' ) );
 		if ( '' === $ep[0] && '' !== $vat ) {
 			$ep = Endpoint::from_vat( $vat );
 		}
@@ -270,7 +270,7 @@ class Order_Source {
 	 * @return string
 	 */
 	public static function buyer_reference( $order ) {
-		$ref = trim( (string) $order->get_meta( '_billing_einvoy_buyer_ref' ) );
+		$ref = trim( (string) $order->get_meta( '_billing_paperwing_buyer_ref' ) );
 		return '' !== $ref ? $ref : (string) $order->get_order_number();
 	}
 
@@ -303,7 +303,7 @@ class Order_Source {
 		 * @param string    $method WooCommerce payment method id.
 		 * @param \WC_Order $order  Order.
 		 */
-		$code = (string) apply_filters( 'einvoy_payment_means_code', $code, $method, $order );
+		$code = (string) apply_filters( 'paperwing_payment_means_code', $code, $method, $order );
 		$bank = in_array( $code, array( '30', '58' ), true );
 		return array(
 			'code'         => $code,
@@ -402,7 +402,7 @@ class Order_Source {
 		 * @param array          $result [ category code, rate ].
 		 * @param \WC_Order_Item $item   Item.
 		 */
-		return apply_filters( 'einvoy_item_category', $result, $item );
+		return apply_filters( 'paperwing_item_category', $result, $item );
 	}
 
 	/**

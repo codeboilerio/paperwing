@@ -1,13 +1,13 @@
 <?php
 /**
  * Buyer fields at checkout (classic and block checkout) and on the admin order screen.
- * Both checkouts save to the same order meta: _billing_einvoy_vat_id, _billing_einvoy_buyer_ref and
- * _billing_einvoy_peppol_id.
+ * Both checkouts save to the same order meta: _billing_paperwing_vat_id, _billing_paperwing_buyer_ref and
+ * _billing_paperwing_peppol_id.
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
-namespace Einvoy;
+namespace Paperwing;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -23,23 +23,23 @@ class Fields {
 	 */
 	public static function defs() {
 		return array(
-			'einvoy_vat_id'    => array(
+			'paperwing_vat_id'    => array(
 				'setting'     => 'field_vat',
-				'block'       => 'einvoy/vat-id',
-				'label'       => __( 'VAT ID', 'einvoy' ),
-				'placeholder' => __( 'For business purchases, e.g. BE0123456789…', 'einvoy' ),
+				'block'       => 'paperwing/vat-id',
+				'label'       => __( 'VAT ID', 'paperwing' ),
+				'placeholder' => __( 'For business purchases, e.g. BE0123456789…', 'paperwing' ),
 			),
-			'einvoy_buyer_ref' => array(
+			'paperwing_buyer_ref' => array(
 				'setting'     => 'field_buyer_ref',
-				'block'       => 'einvoy/buyer-reference',
-				'label'       => __( 'Purchase order or Leitweg-ID', 'einvoy' ),
-				'placeholder' => __( 'Your reference, e.g. PO-1234…', 'einvoy' ),
+				'block'       => 'paperwing/buyer-reference',
+				'label'       => __( 'Purchase order or Leitweg-ID', 'paperwing' ),
+				'placeholder' => __( 'Your reference, e.g. PO-1234…', 'paperwing' ),
 			),
-			'einvoy_peppol_id' => array(
+			'paperwing_peppol_id' => array(
 				'setting'     => 'field_peppol',
-				'block'       => 'einvoy/peppol-id',
-				'label'       => __( 'Peppol ID', 'einvoy' ),
-				'placeholder' => __( 'e.g. 0208:0123456789…', 'einvoy' ),
+				'block'       => 'paperwing/peppol-id',
+				'label'       => __( 'Peppol ID', 'paperwing' ),
+				'placeholder' => __( 'e.g. 0208:0123456789…', 'paperwing' ),
 			),
 		);
 	}
@@ -102,15 +102,15 @@ class Fields {
 	 * @param \WP_Error $errors Errors.
 	 */
 	public static function validate_classic( $data, $errors ) {
-		$vat = isset( $data['billing_einvoy_vat_id'] ) ? (string) $data['billing_einvoy_vat_id'] : '';
+		$vat = isset( $data['billing_paperwing_vat_id'] ) ? (string) $data['billing_paperwing_vat_id'] : '';
 		$msg = self::vat_error( $vat );
 		if ( '' !== $msg ) {
-			$errors->add( 'billing_einvoy_vat_id', $msg );
+			$errors->add( 'billing_paperwing_vat_id', $msg );
 		}
-		$pid = isset( $data['billing_einvoy_peppol_id'] ) ? (string) $data['billing_einvoy_peppol_id'] : '';
+		$pid = isset( $data['billing_paperwing_peppol_id'] ) ? (string) $data['billing_paperwing_peppol_id'] : '';
 		$msg = self::peppol_error( $pid );
 		if ( '' !== $msg ) {
-			$errors->add( 'billing_einvoy_peppol_id', $msg );
+			$errors->add( 'billing_paperwing_peppol_id', $msg );
 		}
 	}
 
@@ -125,7 +125,7 @@ class Fields {
 		if ( '' === $vat || Endpoint::vat_format_ok( $vat ) ) {
 			return '';
 		}
-		return __( 'The VAT ID does not look right. Start with the country code, for example BE0123456789 or DE123456789.', 'einvoy' );
+		return __( 'The VAT ID does not look right. Start with the country code, for example BE0123456789 or DE123456789.', 'paperwing' );
 	}
 
 	/**
@@ -143,7 +143,7 @@ class Fields {
 		if ( Endpoint::is_peppol( $p[0] ) && '' !== $p[1] ) {
 			return '';
 		}
-		return __( 'A Peppol ID is a four-digit scheme, a colon and the number, for example 0208:0123456789.', 'einvoy' );
+		return __( 'A Peppol ID is a four-digit scheme, a colon and the number, for example 0208:0123456789.', 'paperwing' );
 	}
 
 	/**
@@ -157,7 +157,7 @@ class Fields {
 			$args = array(
 				'id'                => $def['block'],
 				'label'             => $def['label'],
-				'optionalLabel'     => $def['label'] . ' ' . __( '(optional)', 'einvoy' ),
+				'optionalLabel'     => $def['label'] . ' ' . __( '(optional)', 'paperwing' ),
 				'location'          => 'order',
 				'type'              => 'text',
 				'required'          => false,
@@ -165,15 +165,15 @@ class Fields {
 					return sanitize_text_field( (string) $value );
 				},
 			);
-			if ( 'einvoy_vat_id' === $key ) {
+			if ( 'paperwing_vat_id' === $key ) {
 				$args['validate_callback'] = static function ( $value ) {
 					$msg = Fields::vat_error( (string) $value );
-					return '' === $msg ? true : new \WP_Error( 'einvoy_vat_id', $msg );
+					return '' === $msg ? true : new \WP_Error( 'paperwing_vat_id', $msg );
 				};
-			} elseif ( 'einvoy_peppol_id' === $key ) {
+			} elseif ( 'paperwing_peppol_id' === $key ) {
 				$args['validate_callback'] = static function ( $value ) {
 					$msg = Fields::peppol_error( (string) $value );
-					return '' === $msg ? true : new \WP_Error( 'einvoy_peppol_id', $msg );
+					return '' === $msg ? true : new \WP_Error( 'paperwing_peppol_id', $msg );
 				};
 			}
 			woocommerce_register_additional_checkout_field( $args );
@@ -195,7 +195,7 @@ class Fields {
 		foreach ( self::defs() as $meta => $def ) {
 			if ( $def['block'] === $key ) {
 				$value = sanitize_text_field( (string) $value );
-				if ( 'einvoy_vat_id' === $meta ) {
+				if ( 'paperwing_vat_id' === $meta ) {
 					$value = Endpoint::clean_vat( $value );
 				}
 				$wc_object->update_meta_data( '_billing_' . $meta, $value );
@@ -236,6 +236,6 @@ class Fields {
 			return $address;
 		}
 		/* translators: %s: VAT ID. */
-		return $address . '<br/>' . esc_html( sprintf( __( 'VAT ID: %s', 'einvoy' ), $vat ) );
+		return $address . '<br/>' . esc_html( sprintf( __( 'VAT ID: %s', 'paperwing' ), $vat ) );
 	}
 }

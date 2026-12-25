@@ -1,9 +1,9 @@
 <?php
 /**
- * Sample invoices covering the VAT cases Einvoy handles. Used by the unit tests and by bin/make-samples.php,
+ * Sample invoices covering the VAT cases Paperwing handles. Used by the unit tests and by bin/make-samples.php,
  * whose output goes through the official validators in CI.
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
 /**
@@ -11,7 +11,7 @@
  *
  * @return array name => model.
  */
-function einvoy_fixtures() {
+function paperwing_fixtures() {
 	$be_seller = array(
 		'name'            => 'Atelier Lumen BV',
 		'trading_name'    => 'Lumen Shop',

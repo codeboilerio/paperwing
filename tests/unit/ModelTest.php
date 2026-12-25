@@ -2,16 +2,16 @@
 /**
  * Model totals, VAT breakdown and rounding.
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
-use Einvoy\Model;
+use Paperwing\Model;
 use PHPUnit\Framework\TestCase;
 
 class ModelTest extends TestCase {
 
 	private function fx( $name ) {
-		return Model::finalize( einvoy_fixtures()[ $name ] );
+		return Model::finalize( paperwing_fixtures()[ $name ] );
 	}
 
 	public function test_cents_and_money() {
@@ -40,7 +40,7 @@ class ModelTest extends TestCase {
 	}
 
 	public function test_exclusive_is_lines_minus_allowances_plus_charges() {
-		foreach ( einvoy_fixtures() as $name => $raw ) {
+		foreach ( paperwing_fixtures() as $name => $raw ) {
 			$m = Model::finalize( $raw );
 			$t = $m['totals'];
 			$this->assertSame( $t['lines'] - $t['allowances'] + $t['charges'], $t['exclusive'], $name );
@@ -55,7 +55,7 @@ class ModelTest extends TestCase {
 	}
 
 	public function test_large_difference_is_not_hidden_as_rounding() {
-		$raw                         = einvoy_fixtures()['be-b2c-rounding'];
+		$raw                         = paperwing_fixtures()['be-b2c-rounding'];
 		$raw['expected_total_cents'] = 2000;
 		$m                           = Model::finalize( $raw );
 		$this->assertSame( 0, $m['totals']['rounding'] );
@@ -79,7 +79,7 @@ class ModelTest extends TestCase {
 	}
 
 	public function test_check_flags_missing_data() {
-		$raw                     = einvoy_fixtures()['be-nl-reverse-charge'];
+		$raw                     = paperwing_fixtures()['be-nl-reverse-charge'];
 		$raw['buyer']['vat_id']  = '';
 		$raw['seller']['name']   = '';
 		$rules                   = array_column( Model::check( Model::finalize( $raw ), 'peppol' ), 'rule' );

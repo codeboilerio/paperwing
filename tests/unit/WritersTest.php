@@ -2,14 +2,14 @@
 /**
  * UBL, CII, endpoint and PDF writers. Full rule checks run with the official validators in CI.
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
-use Einvoy\Cii;
-use Einvoy\Endpoint;
-use Einvoy\Invoice_Pdf;
-use Einvoy\Model;
-use Einvoy\Ubl;
+use Paperwing\Cii;
+use Paperwing\Endpoint;
+use Paperwing\Invoice_Pdf;
+use Paperwing\Model;
+use Paperwing\Ubl;
 use PHPUnit\Framework\TestCase;
 
 class WritersTest extends TestCase {
@@ -37,7 +37,7 @@ class WritersTest extends TestCase {
 	}
 
 	public function test_peppol_ubl_ids_and_totals() {
-		$m = Model::finalize( einvoy_fixtures()['be-b2b-mixed-rates'] );
+		$m = Model::finalize( paperwing_fixtures()['be-b2b-mixed-rates'] );
 		$x = $this->ubl( Ubl::write( $m, 'peppol' ) );
 		$this->assertSame( 'urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0', $x->evaluate( 'string(/i:Invoice/cbc:CustomizationID)' ) );
 		$this->assertSame( 'urn:fdc:peppol.eu:2017:poacc:billing:01:1.0', $x->evaluate( 'string(/i:Invoice/cbc:ProfileID)' ) );
@@ -48,14 +48,14 @@ class WritersTest extends TestCase {
 	}
 
 	public function test_xrechnung_ubl_customization() {
-		$m = Model::finalize( einvoy_fixtures()['de-b2g-xrechnung'] );
+		$m = Model::finalize( paperwing_fixtures()['de-b2g-xrechnung'] );
 		$x = $this->ubl( Ubl::write( $m, 'xrechnung' ) );
 		$this->assertStringEndsWith( 'urn:xeinkauf.de:kosit:xrechnung_3.0', $x->evaluate( 'string(/i:Invoice/cbc:CustomizationID)' ) );
 		$this->assertSame( '04011000-12345-34', $x->evaluate( 'string(/i:Invoice/cbc:BuyerReference)' ) );
 	}
 
 	public function test_credit_note_is_a_credit_note_document() {
-		$m = Model::finalize( einvoy_fixtures()['be-credit-note'] );
+		$m = Model::finalize( paperwing_fixtures()['be-credit-note'] );
 		$x = $this->ubl( Ubl::write( $m, 'peppol' ) );
 		$this->assertSame( 1.0, $x->evaluate( 'count(/cn:CreditNote)' ) );
 		$this->assertSame( 'INV-2026-00017', $x->evaluate( 'string(//cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID)' ) );
@@ -63,7 +63,7 @@ class WritersTest extends TestCase {
 	}
 
 	public function test_cii_guideline_and_grand_total() {
-		$m = Model::finalize( einvoy_fixtures()['de-b2g-xrechnung'] );
+		$m = Model::finalize( paperwing_fixtures()['de-b2g-xrechnung'] );
 		$x = $this->xp(
 			Cii::write( $m, 'facturx' ),
 			array(
@@ -76,7 +76,7 @@ class WritersTest extends TestCase {
 	}
 
 	public function test_text_is_escaped() {
-		$raw                        = einvoy_fixtures()['be-b2b-mixed-rates'];
+		$raw                        = paperwing_fixtures()['be-b2b-mixed-rates'];
 		$raw['lines'][0]['name']    = 'Lamp <b>& "co"';
 		$raw['note']                = "Line\x01 with control";
 		$xml                        = Ubl::write( Model::finalize( $raw ), 'peppol' );
@@ -96,7 +96,7 @@ class WritersTest extends TestCase {
 	}
 
 	public function test_pdf_is_pdfa3_with_embedded_xml() {
-		$m   = Model::finalize( einvoy_fixtures()['be-b2b-mixed-rates'] );
+		$m   = Model::finalize( paperwing_fixtures()['be-b2b-mixed-rates'] );
 		$pdf = Invoice_Pdf::render( $m );
 		$this->assertStringStartsWith( '%PDF-1.7', $pdf );
 		$this->assertStringContainsString( '/AFRelationship /Alternative', $pdf );

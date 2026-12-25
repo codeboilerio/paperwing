@@ -48,7 +48,7 @@ jobs:
       - run: composer install --no-interaction --no-progress
       - run: vendor/bin/phpcs -q
       - name: PHP syntax
-        run: for f in einvoy.php uninstall.php includes/*.php; do php -l "$f" > /dev/null; done
+        run: for f in paperwing.php uninstall.php includes/*.php; do php -l "$f" > /dev/null; done
 
   formats:
     name: Official validators (fixtures)
@@ -128,8 +128,8 @@ jobs:
           persist-credentials: false
       - name: Build the plugin as it ships
         run: |
-          mkdir -p dist/einvoy
-          git archive HEAD | tar -x -C dist/einvoy
+          mkdir -p dist/paperwing
+          git archive HEAD | tar -x -C dist/paperwing
       - uses: wordpress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
         with:
-          build-dir: './dist/einvoy'
+          build-dir: './dist/paperwing'

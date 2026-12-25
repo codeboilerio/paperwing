@@ -2,10 +2,10 @@
 /**
  * Settings screen under WooCommerce, built with the Codeboiler UI kit (scoped to .cb).
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
-namespace Einvoy;
+namespace Paperwing;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -14,14 +14,14 @@ defined( 'ABSPATH' ) || exit;
  */
 class Settings_Page {
 
-	const SLUG = 'einvoy';
+	const SLUG = 'paperwing';
 
 	/**
 	 * Hooks.
 	 */
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ), 60 );
-		add_action( 'admin_post_einvoy_save', array( __CLASS__, 'save' ) );
+		add_action( 'admin_post_paperwing_save', array( __CLASS__, 'save' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 	}
 
@@ -38,7 +38,7 @@ class Settings_Page {
 	 * Menu item.
 	 */
 	public static function menu() {
-		add_submenu_page( 'woocommerce', __( 'E-invoices', 'einvoy' ), __( 'E-invoices', 'einvoy' ), 'manage_woocommerce', self::SLUG, array( __CLASS__, 'render' ) );
+		add_submenu_page( 'woocommerce', __( 'E-invoices', 'paperwing' ), __( 'E-invoices', 'paperwing' ), 'manage_woocommerce', self::SLUG, array( __CLASS__, 'render' ) );
 	}
 
 	/**
@@ -50,10 +50,10 @@ class Settings_Page {
 		if ( 'woocommerce_page_' . self::SLUG !== $hook ) {
 			return;
 		}
-		$kit = EINVOY_URL . 'assets/codeboiler-ui/';
-		wp_enqueue_style( 'einvoy-cb-ui', $kit . 'codeboiler-ui.css', array(), '0.1.0' );
-		wp_enqueue_style( 'einvoy-settings', EINVOY_URL . 'assets/admin/settings.css', array( 'einvoy-cb-ui' ), EINVOY_VERSION );
-		wp_enqueue_script( 'einvoy-cb-ui', $kit . 'codeboiler-ui.js', array(), '0.1.0', true );
+		$kit = PAPERWING_URL . 'assets/codeboiler-ui/';
+		wp_enqueue_style( 'paperwing-cb-ui', $kit . 'codeboiler-ui.css', array(), '0.1.0' );
+		wp_enqueue_style( 'paperwing-settings', PAPERWING_URL . 'assets/admin/settings.css', array( 'paperwing-cb-ui' ), PAPERWING_VERSION );
+		wp_enqueue_script( 'paperwing-cb-ui', $kit . 'codeboiler-ui.js', array(), '0.1.0', true );
 	}
 
 	/**
@@ -76,22 +76,22 @@ class Settings_Page {
 		}
 		return array(
 			'seller'   => array(
-				__( 'Your business', 'einvoy' ),
-				__( 'Printed on every invoice and written into the XML. Defaults come from your WooCommerce store address.', 'einvoy' ),
+				__( 'Your business', 'paperwing' ),
+				__( 'Printed on every invoice and written into the XML. Defaults come from your WooCommerce store address.', 'paperwing' ),
 				array(
-					'seller_name'         => array( 'text', __( 'Legal name', 'einvoy' ), '', array( 'auto' => 'organization' ) ),
-					'seller_trading_name' => array( 'text', __( 'Trading name', 'einvoy' ), __( 'Only if it differs from the legal name.', 'einvoy' ) ),
-					'seller_vat_id'       => array( 'text', __( 'VAT ID', 'einvoy' ), __( 'With the country code, e.g. BE0123456789. Also gives your Peppol address when you leave Peppol ID empty.', 'einvoy' ) ),
-					'seller_tax_number'   => array( 'text', __( 'Tax number', 'einvoy' ), __( 'Only if you have no VAT ID (e.g. German Steuernummer).', 'einvoy' ) ),
-					'seller_legal_id'     => array( 'text', __( 'Company registration number', 'einvoy' ), '' ),
-					'seller_legal_scheme' => array( 'select', __( 'Registration type', 'einvoy' ), '', Settings::legal_schemes() ),
-					'seller_legal_info'   => array( 'text', __( 'Legal details line', 'einvoy' ), __( 'E.g. registered office, court, share capital. Printed in the footer.', 'einvoy' ) ),
-					'seller_peppol_id'    => array( 'text', __( 'Peppol ID', 'einvoy' ), __( 'Scheme and number, e.g. 0208:0123456789. Leave empty to use your VAT ID.', 'einvoy' ) ),
-					'seller_address1'     => array( 'text', __( 'Address', 'einvoy' ), '', array( 'auto' => 'address-line1' ) ),
-					'seller_address2'     => array( 'text', __( 'Address line 2', 'einvoy' ), '', array( 'auto' => 'address-line2' ) ),
+					'seller_name'         => array( 'text', __( 'Legal name', 'paperwing' ), '', array( 'auto' => 'organization' ) ),
+					'seller_trading_name' => array( 'text', __( 'Trading name', 'paperwing' ), __( 'Only if it differs from the legal name.', 'paperwing' ) ),
+					'seller_vat_id'       => array( 'text', __( 'VAT ID', 'paperwing' ), __( 'With the country code, e.g. BE0123456789. Also gives your Peppol address when you leave Peppol ID empty.', 'paperwing' ) ),
+					'seller_tax_number'   => array( 'text', __( 'Tax number', 'paperwing' ), __( 'Only if you have no VAT ID (e.g. German Steuernummer).', 'paperwing' ) ),
+					'seller_legal_id'     => array( 'text', __( 'Company registration number', 'paperwing' ), '' ),
+					'seller_legal_scheme' => array( 'select', __( 'Registration type', 'paperwing' ), '', Settings::legal_schemes() ),
+					'seller_legal_info'   => array( 'text', __( 'Legal details line', 'paperwing' ), __( 'E.g. registered office, court, share capital. Printed in the footer.', 'paperwing' ) ),
+					'seller_peppol_id'    => array( 'text', __( 'Peppol ID', 'paperwing' ), __( 'Scheme and number, e.g. 0208:0123456789. Leave empty to use your VAT ID.', 'paperwing' ) ),
+					'seller_address1'     => array( 'text', __( 'Address', 'paperwing' ), '', array( 'auto' => 'address-line1' ) ),
+					'seller_address2'     => array( 'text', __( 'Address line 2', 'paperwing' ), '', array( 'auto' => 'address-line2' ) ),
 					'seller_postcode'     => array(
 						'text',
-						__( 'Postcode', 'einvoy' ),
+						__( 'Postcode', 'paperwing' ),
 						'',
 						array(
 							'auto' => 'postal-code',
@@ -100,18 +100,18 @@ class Settings_Page {
 					),
 					'seller_city'         => array(
 						'text',
-						__( 'City', 'einvoy' ),
+						__( 'City', 'paperwing' ),
 						'',
 						array(
 							'auto' => 'address-level2',
 							'half' => true,
 						),
 					),
-					'seller_country'      => array( 'select', __( 'Country', 'einvoy' ), '', $countries ),
-					'contact_name'        => array( 'text', __( 'Contact name', 'einvoy' ), __( 'XRechnung needs a contact name, phone and email.', 'einvoy' ), array( 'auto' => 'name' ) ),
+					'seller_country'      => array( 'select', __( 'Country', 'paperwing' ), '', $countries ),
+					'contact_name'        => array( 'text', __( 'Contact name', 'paperwing' ), __( 'XRechnung needs a contact name, phone and email.', 'paperwing' ), array( 'auto' => 'name' ) ),
 					'contact_phone'       => array(
 						'text',
-						__( 'Contact phone', 'einvoy' ),
+						__( 'Contact phone', 'paperwing' ),
 						'',
 						array(
 							'auto' => 'tel',
@@ -121,7 +121,7 @@ class Settings_Page {
 					),
 					'contact_email'       => array(
 						'text',
-						__( 'Contact email', 'einvoy' ),
+						__( 'Contact email', 'paperwing' ),
 						'',
 						array(
 							'auto' => 'email',
@@ -132,96 +132,96 @@ class Settings_Page {
 				),
 			),
 			'payment'  => array(
-				__( 'Payment', 'einvoy' ),
-				__( 'Bank details for orders paid by bank transfer, and when unpaid invoices are due.', 'einvoy' ),
+				__( 'Payment', 'paperwing' ),
+				__( 'Bank details for orders paid by bank transfer, and when unpaid invoices are due.', 'paperwing' ),
 				array(
-					'iban'              => array( 'text', __( 'IBAN', 'einvoy' ), __( 'Needed for bank transfer orders.', 'einvoy' ) ),
-					'bic'               => array( 'text', __( 'BIC', 'einvoy' ), '', array( 'half' => true ) ),
-					'bank_account_name' => array( 'text', __( 'Account holder', 'einvoy' ), '', array( 'half' => true ) ),
+					'iban'              => array( 'text', __( 'IBAN', 'paperwing' ), __( 'Needed for bank transfer orders.', 'paperwing' ) ),
+					'bic'               => array( 'text', __( 'BIC', 'paperwing' ), '', array( 'half' => true ) ),
+					'bank_account_name' => array( 'text', __( 'Account holder', 'paperwing' ), '', array( 'half' => true ) ),
 					'due_days'          => array(
 						'number',
-						__( 'Due after (days)', 'einvoy' ),
-						__( 'For orders not yet paid. 0 leaves the due date out.', 'einvoy' ),
+						__( 'Due after (days)', 'paperwing' ),
+						__( 'For orders not yet paid. 0 leaves the due date out.', 'paperwing' ),
 						array(
 							'min' => 0,
 							'max' => 365,
 						),
 					),
-					'payment_terms'     => array( 'text', __( 'Payment terms', 'einvoy' ), __( 'Optional text, e.g. "Payable within 14 days without deduction."', 'einvoy' ) ),
-					'paid_as_prepaid'   => array( 'switch', __( 'Show paid orders as paid', 'einvoy' ), __( 'Orders already paid online show the amount as paid, and nothing left to pay.', 'einvoy' ) ),
+					'payment_terms'     => array( 'text', __( 'Payment terms', 'paperwing' ), __( 'Optional text, e.g. "Payable within 14 days without deduction."', 'paperwing' ) ),
+					'paid_as_prepaid'   => array( 'switch', __( 'Show paid orders as paid', 'paperwing' ), __( 'Orders already paid online show the amount as paid, and nothing left to pay.', 'paperwing' ) ),
 				),
 			),
 			'numbers'  => array(
-				__( 'Invoice numbers', 'einvoy' ),
-				__( 'Numbers are given when the invoice is issued, without gaps. Placeholders: {number}, {year}, {yy}, {month}, {order}.', 'einvoy' ),
+				__( 'Invoice numbers', 'paperwing' ),
+				__( 'Numbers are given when the invoice is issued, without gaps. Placeholders: {number}, {year}, {yy}, {month}, {order}.', 'paperwing' ),
 				array(
-					'number_format'       => array( 'text', __( 'Format', 'einvoy' ), '', array( 'half' => true ) ),
+					'number_format'       => array( 'text', __( 'Format', 'paperwing' ), '', array( 'half' => true ) ),
 					'number_padding'      => array(
 						'number',
-						__( 'Digits', 'einvoy' ),
-						__( '5 gives 00042.', 'einvoy' ),
+						__( 'Digits', 'paperwing' ),
+						__( '5 gives 00042.', 'paperwing' ),
 						array(
 							'min'  => 1,
 							'max'  => 12,
 							'half' => true,
 						),
 					),
-					'next_number'         => array( 'number', __( 'Next number', 'einvoy' ), __( 'Change only when you move from another invoicing tool.', 'einvoy' ), array( 'min' => 1 ) ),
-					'number_reset_yearly' => array( 'switch', __( 'Start again at 1 each year', 'einvoy' ), __( 'Use {year} in the format so numbers stay unique.', 'einvoy' ) ),
-					'issue_on'            => array( 'checks', __( 'Issue the invoice when an order is', 'einvoy' ), '', $status ),
+					'next_number'         => array( 'number', __( 'Next number', 'paperwing' ), __( 'Change only when you move from another invoicing tool.', 'paperwing' ), array( 'min' => 1 ) ),
+					'number_reset_yearly' => array( 'switch', __( 'Start again at 1 each year', 'paperwing' ), __( 'Use {year} in the format so numbers stay unique.', 'paperwing' ) ),
+					'issue_on'            => array( 'checks', __( 'Issue the invoice when an order is', 'paperwing' ), '', $status ),
 				),
 			),
 			'tax'      => array(
-				__( 'VAT', 'einvoy' ),
-				__( 'Lines with VAT use the rate WooCommerce charged. These choices are for lines without VAT.', 'einvoy' ),
+				__( 'VAT', 'paperwing' ),
+				__( 'Lines with VAT use the rate WooCommerce charged. These choices are for lines without VAT.', 'paperwing' ),
 				array(
 					'zero_eu_b2b'           => array(
 						'select',
-						__( 'Business buyer in another EU country', 'einvoy' ),
-						__( 'When the buyer gave a VAT ID and you charged no VAT.', 'einvoy' ),
+						__( 'Business buyer in another EU country', 'paperwing' ),
+						__( 'When the buyer gave a VAT ID and you charged no VAT.', 'paperwing' ),
 						array(
-							'K'  => __( 'Intra-community supply of goods (K)', 'einvoy' ),
-							'AE' => __( 'Reverse charge, e.g. services (AE)', 'einvoy' ),
+							'K'  => __( 'Intra-community supply of goods (K)', 'paperwing' ),
+							'AE' => __( 'Reverse charge, e.g. services (AE)', 'paperwing' ),
 						),
 					),
 					'zero_default'          => array(
 						'select',
-						__( 'Other lines without VAT', 'einvoy' ),
-						__( 'Exports outside the EU are always marked as exports (G).', 'einvoy' ),
+						__( 'Other lines without VAT', 'paperwing' ),
+						__( 'Exports outside the EU are always marked as exports (G).', 'paperwing' ),
 						array(
-							'Z' => __( 'Zero rated (Z)', 'einvoy' ),
-							'E' => __( 'Exempt from VAT (E)', 'einvoy' ),
-							'O' => __( 'Not subject to VAT (O)', 'einvoy' ),
+							'Z' => __( 'Zero rated (Z)', 'paperwing' ),
+							'E' => __( 'Exempt from VAT (E)', 'paperwing' ),
+							'O' => __( 'Not subject to VAT (O)', 'paperwing' ),
 						),
 					),
-					'zero_reason'           => array( 'text', __( 'Exemption reason', 'einvoy' ), __( 'Printed and written for exempt lines, e.g. the article of law.', 'einvoy' ) ),
-					'small_business'        => array( 'switch', __( 'Small business exemption', 'einvoy' ), __( 'You charge no VAT at all (e.g. Kleinunternehmer, franchise en base).', 'einvoy' ) ),
-					'small_business_reason' => array( 'text', __( 'Small business note', 'einvoy' ), __( 'E.g. "Kein Ausweis von Umsatzsteuer, da Kleinunternehmer gemäß § 19 UStG."', 'einvoy' ) ),
-					'unit_code'             => array( 'text', __( 'Unit code', 'einvoy' ), __( 'UN/ECE code for quantities. C62 means "piece".', 'einvoy' ), array( 'half' => true ) ),
+					'zero_reason'           => array( 'text', __( 'Exemption reason', 'paperwing' ), __( 'Printed and written for exempt lines, e.g. the article of law.', 'paperwing' ) ),
+					'small_business'        => array( 'switch', __( 'Small business exemption', 'paperwing' ), __( 'You charge no VAT at all (e.g. Kleinunternehmer, franchise en base).', 'paperwing' ) ),
+					'small_business_reason' => array( 'text', __( 'Small business note', 'paperwing' ), __( 'E.g. "Kein Ausweis von Umsatzsteuer, da Kleinunternehmer gemäß § 19 UStG."', 'paperwing' ) ),
+					'unit_code'             => array( 'text', __( 'Unit code', 'paperwing' ), __( 'UN/ECE code for quantities. C62 means "piece".', 'paperwing' ), array( 'half' => true ) ),
 				),
 			),
 			'checkout' => array(
-				__( 'Checkout', 'einvoy' ),
-				__( 'Optional fields buyers fill in. They work on the classic and the block checkout.', 'einvoy' ),
+				__( 'Checkout', 'paperwing' ),
+				__( 'Optional fields buyers fill in. They work on the classic and the block checkout.', 'paperwing' ),
 				array(
-					'field_vat'       => array( 'switch', __( 'VAT ID', 'einvoy' ), __( 'Checked for the right format.', 'einvoy' ) ),
-					'field_buyer_ref' => array( 'switch', __( 'Purchase order or Leitweg-ID', 'einvoy' ), __( 'German public buyers need their Leitweg-ID on the invoice.', 'einvoy' ) ),
-					'field_peppol'    => array( 'switch', __( 'Peppol ID', 'einvoy' ), __( 'For buyers whose Peppol address is not their VAT ID.', 'einvoy' ) ),
+					'field_vat'       => array( 'switch', __( 'VAT ID', 'paperwing' ), __( 'Checked for the right format.', 'paperwing' ) ),
+					'field_buyer_ref' => array( 'switch', __( 'Purchase order or Leitweg-ID', 'paperwing' ), __( 'German public buyers need their Leitweg-ID on the invoice.', 'paperwing' ) ),
+					'field_peppol'    => array( 'switch', __( 'Peppol ID', 'paperwing' ), __( 'For buyers whose Peppol address is not their VAT ID.', 'paperwing' ) ),
 				),
 			),
 			'delivery' => array(
-				__( 'Emails', 'einvoy' ),
-				__( 'Attach the invoice to WooCommerce emails. Buyers can also download it from My Account.', 'einvoy' ),
+				__( 'Emails', 'paperwing' ),
+				__( 'Attach the invoice to WooCommerce emails. Buyers can also download it from My Account.', 'paperwing' ),
 				array(
-					'email_formats' => array( 'checks', __( 'Attach', 'einvoy' ), __( 'Peppol XML is attached only when both you and the buyer have a Peppol address.', 'einvoy' ), $formats ),
-					'email_ids'     => array( 'checks', __( 'To these emails', 'einvoy' ), '', Emails::choices() ),
+					'email_formats' => array( 'checks', __( 'Attach', 'paperwing' ), __( 'Peppol XML is attached only when both you and the buyer have a Peppol address.', 'paperwing' ), $formats ),
+					'email_ids'     => array( 'checks', __( 'To these emails', 'paperwing' ), '', Emails::choices() ),
 				),
 			),
 			'data'     => array(
-				__( 'Data', 'einvoy' ),
-				__( 'Issued invoices stay on their orders.', 'einvoy' ),
+				__( 'Data', 'paperwing' ),
+				__( 'Issued invoices stay on their orders.', 'paperwing' ),
 				array(
-					'delete_data' => array( 'switch', __( 'Delete settings when the plugin is deleted', 'einvoy' ), __( 'Invoice numbers and data on orders are always kept: you must keep invoices for years.', 'einvoy' ) ),
+					'delete_data' => array( 'switch', __( 'Delete settings when the plugin is deleted', 'paperwing' ), __( 'Invoice numbers and data on orders are always kept: you must keep invoices for years.', 'paperwing' ) ),
 				),
 			),
 		);
@@ -238,21 +238,21 @@ class Settings_Page {
 		$s['next_number'] = Numbering::peek();
 		$saved            = isset( $_GET['saved'] ) ? sanitize_key( $_GET['saved'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
 
-		echo '<div class="wrap einvoy-wrap"><div class="cb" data-theme="light">';
-		echo '<header class="einvoy-head"><h1 class="cb-h1">' . esc_html__( 'E-invoices', 'einvoy' ) . '</h1>';
-		echo '<p class="cb-muted">' . esc_html__( 'Every order becomes an EN 16931 invoice: a PDF with ZUGFeRD / Factur-X data, Peppol BIS 3.0 and XRechnung XML.', 'einvoy' ) . '</p></header>';
+		echo '<div class="wrap paperwing-wrap"><div class="cb" data-theme="light">';
+		echo '<header class="paperwing-head"><h1 class="cb-h1">' . esc_html__( 'E-invoices', 'paperwing' ) . '</h1>';
+		echo '<p class="cb-muted">' . esc_html__( 'Every order becomes an EN 16931 invoice: a PDF with ZUGFeRD / Factur-X data, Peppol BIS 3.0 and XRechnung XML.', 'paperwing' ) . '</p></header>';
 		if ( '1' === $saved ) {
-			echo '<div class="cb-alert cb-alert--ok" role="status"><div class="cb-alert__body"><strong>' . esc_html__( 'Settings saved.', 'einvoy' ) . '</strong>' . esc_html__( 'New invoices use them. Use Rebuild on an order to apply them to an issued invoice.', 'einvoy' ) . '</div></div>';
+			echo '<div class="cb-alert cb-alert--ok" role="status"><div class="cb-alert__body"><strong>' . esc_html__( 'Settings saved.', 'paperwing' ) . '</strong>' . esc_html__( 'New invoices use them. Use Rebuild on an order to apply them to an issued invoice.', 'paperwing' ) . '</div></div>';
 		}
 		$missing = self::missing( $s );
 		if ( $missing ) {
-			echo '<div class="cb-alert cb-alert--info" role="note"><div class="cb-alert__body"><strong>' . esc_html__( 'Before your first invoice', 'einvoy' ) . '</strong>' . esc_html( implode( ' ', $missing ) ) . '</div></div>';
+			echo '<div class="cb-alert cb-alert--info" role="note"><div class="cb-alert__body"><strong>' . esc_html__( 'Before your first invoice', 'paperwing' ) . '</strong>' . esc_html( implode( ' ', $missing ) ) . '</div></div>';
 		}
 		echo '<form class="cb-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" data-cb-dirty novalidate>';
-		echo '<input type="hidden" name="action" value="einvoy_save">';
-		wp_nonce_field( 'einvoy_save' );
+		echo '<input type="hidden" name="action" value="paperwing_save">';
+		wp_nonce_field( 'paperwing_save' );
 		foreach ( self::sections() as $id => $sec ) {
-			echo '<div class="cb-form-sec" id="einvoy-' . esc_attr( $id ) . '"><div class="cb-form-sec__head"><h2 class="cb-h3">' . esc_html( $sec[0] ) . '</h2><p>' . esc_html( $sec[1] ) . '</p></div><div class="cb-form-sec__body">';
+			echo '<div class="cb-form-sec" id="paperwing-' . esc_attr( $id ) . '"><div class="cb-form-sec__head"><h2 class="cb-h3">' . esc_html( $sec[0] ) . '</h2><p>' . esc_html( $sec[1] ) . '</p></div><div class="cb-form-sec__body">';
 			$open = false;
 			foreach ( $sec[2] as $key => $f ) {
 				$half = ! empty( $f[3]['half'] );
@@ -274,16 +274,16 @@ class Settings_Page {
 			}
 			echo '</div></div>';
 		}
-		if ( ! defined( 'EINVOY_PRO_VERSION' ) ) {
-			echo '<div class="cb-form-sec"><div class="cb-form-sec__head"><h2 class="cb-h3">' . esc_html__( 'Send over Peppol', 'einvoy' ) . '</h2><p>' . esc_html__( 'Einvoy Pro', 'einvoy' ) . '</p></div><div class="cb-form-sec__body"><p class="cb-sm">' . esc_html__( 'Einvoy Pro, a separate add-on that is not available yet, will send invoices to your buyers over the Peppol network through an access point you choose, show the delivery status on each order, turn refunds into credit notes, and export invoices in bulk.', 'einvoy' ) . '</p></div></div>';
+		if ( ! defined( 'PAPERWING_PRO_VERSION' ) ) {
+			echo '<div class="cb-form-sec"><div class="cb-form-sec__head"><h2 class="cb-h3">' . esc_html__( 'Send over Peppol', 'paperwing' ) . '</h2><p>' . esc_html__( 'Paperwing Pro', 'paperwing' ) . '</p></div><div class="cb-form-sec__body"><p class="cb-sm">' . esc_html__( 'Paperwing Pro, a separate add-on that is not available yet, will send invoices to your buyers over the Peppol network through an access point you choose, show the delivery status on each order, turn refunds into credit notes, and export invoices in bulk.', 'paperwing' ) . '</p></div></div>';
 		}
 		/**
 		 * Fires after the free settings sections (Pro adds its own).
 		 *
 		 * @param array $s Settings.
 		 */
-		do_action( 'einvoy_settings_sections', $s );
-		echo '<div class="cb-savebar"><span class="cb-savebar__msg">' . esc_html__( 'You have unsaved changes', 'einvoy' ) . '</span><button type="reset" class="cb-btn cb-btn--ghost">' . esc_html__( 'Discard', 'einvoy' ) . '</button><button type="submit" class="cb-btn cb-btn--save">' . esc_html__( 'Save changes', 'einvoy' ) . '</button></div>';
+		do_action( 'paperwing_settings_sections', $s );
+		echo '<div class="cb-savebar"><span class="cb-savebar__msg">' . esc_html__( 'You have unsaved changes', 'paperwing' ) . '</span><button type="reset" class="cb-btn cb-btn--ghost">' . esc_html__( 'Discard', 'paperwing' ) . '</button><button type="submit" class="cb-btn cb-btn--save">' . esc_html__( 'Save changes', 'paperwing' ) . '</button></div>';
 		echo '</form></div></div>';
 	}
 
@@ -326,13 +326,13 @@ class Settings_Page {
 	private static function missing( array $s ) {
 		$out = array();
 		if ( '' === trim( $s['seller_vat_id'] ) && '' === trim( $s['seller_tax_number'] ) && 'yes' !== $s['small_business'] ) {
-			$out[] = __( 'Add your VAT ID.', 'einvoy' );
+			$out[] = __( 'Add your VAT ID.', 'paperwing' );
 		}
 		if ( '' === trim( $s['seller_city'] ) || '' === trim( $s['seller_country'] ) ) {
-			$out[] = __( 'Complete your address.', 'einvoy' );
+			$out[] = __( 'Complete your address.', 'paperwing' );
 		}
 		if ( '' === trim( $s['iban'] ) ) {
-			$out[] = __( 'Add your IBAN if you take bank transfers.', 'einvoy' );
+			$out[] = __( 'Add your IBAN if you take bank transfers.', 'paperwing' );
 		}
 		return $out;
 	}
@@ -347,8 +347,8 @@ class Settings_Page {
 	private static function field( $key, array $f, $value ) {
 		list( $type, $label, $hint ) = $f;
 		$opts                        = isset( $f[3] ) ? $f[3] : array();
-		$id                          = 'einvoy-' . str_replace( '_', '-', $key );
-		$name                        = 'einvoy[' . $key . ']';
+		$id                          = 'paperwing-' . str_replace( '_', '-', $key );
+		$name                        = 'paperwing[' . $key . ']';
 		$hid                         = '' !== $hint ? ' aria-describedby="' . esc_attr( $id ) . '-hint"' : '';
 		$h                           = '' !== $hint ? '<span class="cb-hint" id="' . esc_attr( $id ) . '-hint">' . esc_html( $hint ) . '</span>' : '';
 
@@ -397,11 +397,11 @@ class Settings_Page {
 	 * Save.
 	 */
 	public static function save() {
-		check_admin_referer( 'einvoy_save' );
+		check_admin_referer( 'paperwing_save' );
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_die( esc_html__( 'You cannot change these settings.', 'einvoy' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You cannot change these settings.', 'paperwing' ), '', array( 'response' => 403 ) );
 		}
-		$in  = isset( $_POST['einvoy'] ) && is_array( $_POST['einvoy'] ) ? wp_unslash( $_POST['einvoy'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised per field below.
+		$in  = isset( $_POST['paperwing'] ) && is_array( $_POST['paperwing'] ) ? wp_unslash( $_POST['paperwing'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised per field below.
 		$out = array();
 		foreach ( self::sections() as $sec ) {
 			foreach ( $sec[2] as $key => $f ) {
@@ -452,7 +452,7 @@ class Settings_Page {
 		 * @param array $out Sanitised values.
 		 * @param array $in  Raw posted values.
 		 */
-		$out = apply_filters( 'einvoy_save_settings', $out, $in );
+		$out = apply_filters( 'paperwing_save_settings', $out, $in );
 		Settings::save( $out );
 		wp_safe_redirect( add_query_arg( 'saved', '1', self::url() ) );
 		exit;

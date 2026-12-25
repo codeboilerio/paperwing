@@ -5,10 +5,10 @@
  * Amounts are kept in cents (integers) while totals are worked out, so the sums match the
  * business rules BR-CO-10 to BR-CO-17 exactly.
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
-namespace Einvoy;
+namespace Paperwing;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -30,13 +30,13 @@ class Model {
 	 */
 	public static function categories() {
 		return array(
-			'S'  => __( 'Standard or reduced rate', 'einvoy' ),
-			'Z'  => __( 'Zero rated goods', 'einvoy' ),
-			'E'  => __( 'Exempt from VAT', 'einvoy' ),
-			'AE' => __( 'Reverse charge', 'einvoy' ),
-			'K'  => __( 'Intra-community supply (EU, VAT exempt)', 'einvoy' ),
-			'G'  => __( 'Export outside the EU', 'einvoy' ),
-			'O'  => __( 'Not subject to VAT', 'einvoy' ),
+			'S'  => __( 'Standard or reduced rate', 'paperwing' ),
+			'Z'  => __( 'Zero rated goods', 'paperwing' ),
+			'E'  => __( 'Exempt from VAT', 'paperwing' ),
+			'AE' => __( 'Reverse charge', 'paperwing' ),
+			'K'  => __( 'Intra-community supply (EU, VAT exempt)', 'paperwing' ),
+			'G'  => __( 'Export outside the EU', 'paperwing' ),
+			'O'  => __( 'Not subject to VAT', 'paperwing' ),
 		);
 	}
 
@@ -395,60 +395,60 @@ class Model {
 		$b   = $m['buyer'];
 
 		if ( '' === $m['number'] ) {
-			$err( 'BR-02', __( 'The invoice has no number.', 'einvoy' ) );
+			$err( 'BR-02', __( 'The invoice has no number.', 'paperwing' ) );
 		}
 		if ( '' === $s['name'] ) {
-			$err( 'BR-06', __( 'Seller name is missing (Einvoy settings, Seller).', 'einvoy' ) );
+			$err( 'BR-06', __( 'Seller name is missing (Paperwing settings, Seller).', 'paperwing' ) );
 		}
 		if ( '' === $s['address']['country'] ) {
-			$err( 'BR-09', __( 'Seller country is missing (Einvoy settings, Seller).', 'einvoy' ) );
+			$err( 'BR-09', __( 'Seller country is missing (Paperwing settings, Seller).', 'paperwing' ) );
 		}
 		if ( '' === $b['name'] ) {
-			$err( 'BR-07', __( 'Buyer name is missing on the order.', 'einvoy' ) );
+			$err( 'BR-07', __( 'Buyer name is missing on the order.', 'paperwing' ) );
 		}
 		if ( '' === $b['address']['country'] ) {
-			$err( 'BR-11', __( 'Buyer country is missing on the order.', 'einvoy' ) );
+			$err( 'BR-11', __( 'Buyer country is missing on the order.', 'paperwing' ) );
 		}
 		if ( empty( $m['lines'] ) ) {
-			$err( 'BR-16', __( 'The invoice has no lines.', 'einvoy' ) );
+			$err( 'BR-16', __( 'The invoice has no lines.', 'paperwing' ) );
 		}
 		$cats = wp_list_pluck( $m['breakdown'], 'category' );
 		if ( array_intersect( $cats, array( 'S', 'Z', 'E', 'AE', 'K', 'G' ) ) && '' === $s['vat_id'] && '' === $s['tax_number'] ) {
-			$err( 'BR-S-02', __( 'Seller VAT ID or tax number is missing (Einvoy settings, Seller).', 'einvoy' ) );
+			$err( 'BR-S-02', __( 'Seller VAT ID or tax number is missing (Paperwing settings, Seller).', 'paperwing' ) );
 		}
 		if ( array_intersect( $cats, array( 'AE', 'K' ) ) && '' === $b['vat_id'] ) {
-			$err( 'BR-AE-02', __( 'Reverse charge and intra-community supply need the buyer\'s VAT ID.', 'einvoy' ) );
+			$err( 'BR-AE-02', __( 'Reverse charge and intra-community supply need the buyer\'s VAT ID.', 'paperwing' ) );
 		}
 		if ( in_array( 'K', $cats, true ) && '' === $m['delivery']['date'] ) {
-			$err( 'BR-IC-11', __( 'An intra-community supply needs the delivery date.', 'einvoy' ) );
+			$err( 'BR-IC-11', __( 'An intra-community supply needs the delivery date.', 'paperwing' ) );
 		}
 		if ( in_array( $m['payment']['code'], array( '30', '58' ), true ) && '' === $m['payment']['iban'] ) {
-			$err( 'BR-61', __( 'Bank transfer needs your IBAN (Einvoy settings, Payment).', 'einvoy' ) );
+			$err( 'BR-61', __( 'Bank transfer needs your IBAN (Paperwing settings, Payment).', 'paperwing' ) );
 		}
 		if ( 'peppol' === $format || 'xrechnung' === $format ) {
 			if ( '' === $s['endpoint_id'] ) {
-				$err( 'PEPPOL-EN16931-R020', __( 'Seller electronic address is missing (Einvoy settings, Seller).', 'einvoy' ) );
+				$err( 'PEPPOL-EN16931-R020', __( 'Seller electronic address is missing (Paperwing settings, Seller).', 'paperwing' ) );
 			}
 			if ( '' === $b['endpoint_id'] ) {
-				$err( 'PEPPOL-EN16931-R010', __( 'Buyer electronic address is missing: add the buyer\'s email or Peppol ID.', 'einvoy' ) );
+				$err( 'PEPPOL-EN16931-R010', __( 'Buyer electronic address is missing: add the buyer\'s email or Peppol ID.', 'paperwing' ) );
 			}
 		}
 		if ( 'xrechnung' === $format ) {
 			if ( '' === $s['contact']['name'] || '' === $s['contact']['phone'] || '' === $s['contact']['email'] ) {
-				$err( 'BR-DE-2', __( 'XRechnung needs a seller contact name, phone and email (Einvoy settings, Seller).', 'einvoy' ) );
+				$err( 'BR-DE-2', __( 'XRechnung needs a seller contact name, phone and email (Paperwing settings, Seller).', 'paperwing' ) );
 			}
 			if ( '' === $s['address']['city'] || '' === $s['address']['postcode'] ) {
-				$err( 'BR-DE-3', __( 'XRechnung needs the seller city and postcode.', 'einvoy' ) );
+				$err( 'BR-DE-3', __( 'XRechnung needs the seller city and postcode.', 'paperwing' ) );
 			}
 			if ( '' === $b['address']['city'] || '' === $b['address']['postcode'] ) {
-				$err( 'BR-DE-8', __( 'XRechnung needs the buyer city and postcode.', 'einvoy' ) );
+				$err( 'BR-DE-8', __( 'XRechnung needs the buyer city and postcode.', 'paperwing' ) );
 			}
 		}
 		if ( 0 !== $m['totals']['rounding'] ) {
 			$err(
 				'BT-114',
 				/* translators: %s: amount. */
-				sprintf( __( 'The shop rounded tax per line; a rounding amount of %s keeps the total equal to what the customer paid.', 'einvoy' ), self::money( $m['totals']['rounding'] ) ),
+				sprintf( __( 'The shop rounded tax per line; a rounding amount of %s keeps the total equal to what the customer paid.', 'paperwing' ), self::money( $m['totals']['rounding'] ) ),
 				'warning'
 			);
 		}

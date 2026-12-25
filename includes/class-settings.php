@@ -2,10 +2,10 @@
 /**
  * Settings: one option, with defaults taken from the WooCommerce store address.
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
-namespace Einvoy;
+namespace Paperwing;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Settings {
 
-	const OPTION = 'einvoy_settings';
+	const OPTION = 'paperwing_settings';
 
 	/**
 	 * Cached values.
@@ -31,26 +31,26 @@ class Settings {
 	public static function formats() {
 		return array(
 			'facturx'       => array(
-				'label' => __( 'PDF with ZUGFeRD / Factur-X data', 'einvoy' ),
-				'short' => __( 'PDF (ZUGFeRD)', 'einvoy' ),
+				'label' => __( 'PDF with ZUGFeRD / Factur-X data', 'paperwing' ),
+				'short' => __( 'PDF (ZUGFeRD)', 'paperwing' ),
 				'ext'   => 'pdf',
 				'mime'  => 'application/pdf',
 			),
 			'peppol'        => array(
-				'label' => __( 'Peppol BIS Billing 3.0 (UBL XML)', 'einvoy' ),
-				'short' => __( 'Peppol UBL', 'einvoy' ),
+				'label' => __( 'Peppol BIS Billing 3.0 (UBL XML)', 'paperwing' ),
+				'short' => __( 'Peppol UBL', 'paperwing' ),
 				'ext'   => 'xml',
 				'mime'  => 'application/xml',
 			),
 			'xrechnung_ubl' => array(
-				'label' => __( 'XRechnung 3.0 (UBL XML)', 'einvoy' ),
-				'short' => __( 'XRechnung UBL', 'einvoy' ),
+				'label' => __( 'XRechnung 3.0 (UBL XML)', 'paperwing' ),
+				'short' => __( 'XRechnung UBL', 'paperwing' ),
 				'ext'   => 'xml',
 				'mime'  => 'application/xml',
 			),
 			'xrechnung_cii' => array(
-				'label' => __( 'XRechnung 3.0 (CII XML)', 'einvoy' ),
-				'short' => __( 'XRechnung CII', 'einvoy' ),
+				'label' => __( 'XRechnung 3.0 (CII XML)', 'paperwing' ),
+				'short' => __( 'XRechnung CII', 'paperwing' ),
 				'ext'   => 'xml',
 				'mime'  => 'application/xml',
 			),
@@ -64,18 +64,18 @@ class Settings {
 	 */
 	public static function legal_schemes() {
 		return array(
-			''     => __( 'None or other', 'einvoy' ),
-			'0208' => __( 'Belgium: enterprise number (KBO/BCE)', 'einvoy' ),
-			'0002' => __( 'France: SIREN', 'einvoy' ),
-			'0009' => __( 'France: SIRET', 'einvoy' ),
-			'0106' => __( 'Netherlands: KvK number', 'einvoy' ),
-			'0190' => __( 'Netherlands: OIN', 'einvoy' ),
-			'0007' => __( 'Sweden: organisation number', 'einvoy' ),
-			'0192' => __( 'Norway: organisation number', 'einvoy' ),
-			'0184' => __( 'Denmark: CVR', 'einvoy' ),
-			'0216' => __( 'Finland: OVT', 'einvoy' ),
-			'0088' => __( 'GLN (GS1)', 'einvoy' ),
-			'0060' => __( 'DUNS', 'einvoy' ),
+			''     => __( 'None or other', 'paperwing' ),
+			'0208' => __( 'Belgium: enterprise number (KBO/BCE)', 'paperwing' ),
+			'0002' => __( 'France: SIREN', 'paperwing' ),
+			'0009' => __( 'France: SIRET', 'paperwing' ),
+			'0106' => __( 'Netherlands: KvK number', 'paperwing' ),
+			'0190' => __( 'Netherlands: OIN', 'paperwing' ),
+			'0007' => __( 'Sweden: organisation number', 'paperwing' ),
+			'0192' => __( 'Norway: organisation number', 'paperwing' ),
+			'0184' => __( 'Denmark: CVR', 'paperwing' ),
+			'0216' => __( 'Finland: OVT', 'paperwing' ),
+			'0088' => __( 'GLN (GS1)', 'paperwing' ),
+			'0060' => __( 'DUNS', 'paperwing' ),
 		);
 	}
 

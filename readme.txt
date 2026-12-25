@@ -1,4 +1,4 @@
-=== Einvoy – EU E-Invoices for WooCommerce ===
+=== Paperwing – EU E-Invoices for WooCommerce ===
 Contributors: codeboilerio
 Tags: e-invoice, zugferd, xrechnung, peppol, factur-x
 Requires at least: 6.5
@@ -14,7 +14,7 @@ Turn every WooCommerce order into an EU e-invoice: ZUGFeRD / Factur-X PDF, XRech
 
 From 2025 Germany requires businesses to accept e-invoices, and Belgium requires Peppol e-invoices between businesses from 2026. France, Poland and others follow. A PDF made from a template is no longer an e-invoice: the buyer's software needs structured data in an agreed format.
 
-Einvoy builds that data from your WooCommerce orders, following the European standard EN 16931, and writes it in the formats buyers ask for:
+Paperwing builds that data from your WooCommerce orders, following the European standard EN 16931, and writes it in the formats buyers ask for:
 
 * **ZUGFeRD / Factur-X PDF** (EN 16931 profile): a readable PDF/A-3 invoice with the XML inside. Buyers can read it like any PDF, and their accounting software reads the data.
 * **XRechnung 3.0**, as UBL or CII XML, for German public buyers and companies that ask for it.
@@ -44,9 +44,9 @@ Optional fields for the buyer's VAT ID, purchase order or Leitweg-ID, and Peppol
 * Attach the invoice to WooCommerce emails
 * Customers download their invoices from My Account
 
-**Einvoy Pro**
+**Paperwing Pro**
 
-Einvoy Pro is a separate add-on that is not available yet. It will send invoices over the Peppol network through an access point you choose and pay per document, show the delivery status on each order, turn refunds into credit notes, export invoices in bulk and on a schedule, and add number series for more than one store. Everything to create valid e-invoices is in this free plugin.
+Paperwing Pro is a separate add-on that is not available yet. It will send invoices over the Peppol network through an access point you choose and pay per document, show the delivery status on each order, turn refunds into credit notes, export invoices in bulk and on a schedule, and add number series for more than one store. Everything to create valid e-invoices is in this free plugin.
 
 **Not yet covered**
 
@@ -75,11 +75,11 @@ German public buyers give each supplier a Leitweg-ID that routes the invoice int
 
 = Why is there no Peppol download for some orders? =
 
-A Peppol invoice needs a Peppol address for you and for the buyer. Einvoy derives it from the VAT ID in most EU countries, or uses the Peppol ID the buyer enters.
+A Peppol invoice needs a Peppol address for you and for the buyer. Paperwing derives it from the VAT ID in most EU countries, or uses the Peppol ID the buyer enters.
 
-= Does Einvoy send data to anyone? =
+= Does Paperwing send data to anyone? =
 
-No. The free plugin creates the files on your server and sends nothing anywhere. Sending over Peppol will be part of Einvoy Pro, a separate add-on that is not available yet.
+No. The free plugin creates the files on your server and sends nothing anywhere. Sending over Peppol will be part of Paperwing Pro, a separate add-on that is not available yet.
 
 = Does it work with HPOS? =
 

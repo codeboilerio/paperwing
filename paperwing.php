@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Einvoy – EU E-Invoices for WooCommerce
+ * Plugin Name:       Paperwing – EU E-Invoices for WooCommerce
  * Description:       Turns every WooCommerce order into an EN 16931 e-invoice: Peppol BIS Billing 3.0, XRechnung (UBL and CII) and ZUGFeRD / Factur-X PDF/A-3.
  * Version:           0.1.0
  * Requires at least: 6.5
@@ -10,24 +10,24 @@
  * Author URI:        https://codeboiler.io
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       einvoy
+ * Text Domain:       paperwing
  * WC requires at least: 9.0
  * WC tested up to:   11.3
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'EINVOY_VERSION', '0.1.0' );
-define( 'EINVOY_FILE', __FILE__ );
-define( 'EINVOY_DIR', plugin_dir_path( __FILE__ ) );
-define( 'EINVOY_URL', plugin_dir_url( __FILE__ ) );
+define( 'PAPERWING_VERSION', '0.1.0' );
+define( 'PAPERWING_FILE', __FILE__ );
+define( 'PAPERWING_DIR', plugin_dir_path( __FILE__ ) );
+define( 'PAPERWING_URL', plugin_dir_url( __FILE__ ) );
 
-foreach ( array( 'model', 'xml', 'endpoint', 'ubl', 'cii', 'font', 'pdf', 'invoice-pdf', 'settings', 'numbering', 'order-source', 'fields', 'documents', 'admin-order', 'account', 'emails', 'settings-page', 'plugin' ) as $einvoy_part ) {
-	require_once EINVOY_DIR . 'includes/class-' . $einvoy_part . '.php';
+foreach ( array( 'model', 'xml', 'endpoint', 'ubl', 'cii', 'font', 'pdf', 'invoice-pdf', 'settings', 'numbering', 'order-source', 'fields', 'documents', 'admin-order', 'account', 'emails', 'settings-page', 'plugin' ) as $paperwing_part ) {
+	require_once PAPERWING_DIR . 'includes/class-' . $paperwing_part . '.php';
 }
-unset( $einvoy_part );
+unset( $paperwing_part );
 
 add_action(
 	'before_woocommerce_init',
@@ -39,6 +39,6 @@ add_action(
 	}
 );
 
-register_activation_hook( __FILE__, array( '\Einvoy\Plugin', 'activate' ) );
-register_deactivation_hook( __FILE__, array( '\Einvoy\Plugin', 'deactivate' ) );
-add_action( 'plugins_loaded', array( '\Einvoy\Plugin', 'boot' ) );
+register_activation_hook( __FILE__, array( '\Paperwing\Plugin', 'activate' ) );
+register_deactivation_hook( __FILE__, array( '\Paperwing\Plugin', 'deactivate' ) );
+add_action( 'plugins_loaded', array( '\Paperwing\Plugin', 'boot' ) );

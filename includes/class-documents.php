@@ -6,10 +6,10 @@
  * every later download gives the same document even if the order or the settings change. "Rebuild"
  * in the admin reads the order again but keeps the number and date.
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
-namespace Einvoy;
+namespace Paperwing;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Documents {
 
-	const META = '_einvoy_invoice';
+	const META = '_paperwing_invoice';
 
 	/**
 	 * Hooks.
@@ -27,7 +27,7 @@ class Documents {
 		foreach ( array( 'processing', 'completed', 'on-hold' ) as $status ) {
 			add_action( 'woocommerce_order_status_' . $status, array( __CLASS__, 'on_status' ), 5, 2 );
 		}
-		add_action( 'admin_post_einvoy_download', array( __CLASS__, 'download' ) );
+		add_action( 'admin_post_paperwing_download', array( __CLASS__, 'download' ) );
 		add_action( 'wp_loaded', array( __CLASS__, 'front_download' ) );
 	}
 
@@ -62,7 +62,7 @@ class Documents {
 		 * @param bool      $ok    Eligible.
 		 * @param \WC_Order $order Order.
 		 */
-		return (bool) apply_filters( 'einvoy_order_eligible', $ok, $order );
+		return (bool) apply_filters( 'paperwing_order_eligible', $ok, $order );
 	}
 
 	/**
@@ -95,7 +95,7 @@ class Documents {
 		 * @param string    $number Number.
 		 * @param \WC_Order $order  Order.
 		 */
-		$number = (string) apply_filters( 'einvoy_invoice_number', $number, $order );
+		$number = (string) apply_filters( 'paperwing_invoice_number', $number, $order );
 		$date   = wp_date( 'Y-m-d' );
 		$rec    = array(
 			'number'  => $number,
@@ -104,17 +104,17 @@ class Documents {
 			'model'   => Order_Source::build( $order, $number, $date ),
 		);
 		$order->update_meta_data( self::META, $rec );
-		$order->update_meta_data( '_einvoy_number', $number );
+		$order->update_meta_data( '_paperwing_number', $number );
 		$order->save_meta_data();
 		/* translators: %s: invoice number. */
-		$order->add_order_note( sprintf( __( 'E-invoice %s issued.', 'einvoy' ), $number ) );
+		$order->add_order_note( sprintf( __( 'E-invoice %s issued.', 'paperwing' ), $number ) );
 		/**
 		 * Fires after an invoice is issued.
 		 *
 		 * @param array     $rec   Record: number, date, model.
 		 * @param \WC_Order $order Order.
 		 */
-		do_action( 'einvoy_invoice_issued', $rec, $order );
+		do_action( 'paperwing_invoice_issued', $rec, $order );
 		return $rec;
 	}
 
@@ -166,7 +166,7 @@ class Documents {
 		 * @param string[] $out Format ids.
 		 * @param array    $m   Model.
 		 */
-		return array_values( array_intersect( (array) apply_filters( 'einvoy_available_formats', $out, $m ), array_keys( Settings::formats() ) ) );
+		return array_values( array_intersect( (array) apply_filters( 'paperwing_available_formats', $out, $m ), array_keys( Settings::formats() ) ) );
 	}
 
 	/**
@@ -198,7 +198,7 @@ class Documents {
 	 */
 	public static function filename( array $m, $format ) {
 		$f    = Settings::formats();
-		$base = Model::CREDIT_NOTE === $m['type'] ? __( 'Credit-note', 'einvoy' ) : __( 'Invoice', 'einvoy' );
+		$base = Model::CREDIT_NOTE === $m['type'] ? __( 'Credit-note', 'paperwing' ) : __( 'Invoice', 'paperwing' );
 		$num  = preg_replace( '/[^A-Za-z0-9._-]+/', '-', (string) $m['number'] );
 		$tail = array(
 			'facturx'       => '',
@@ -219,16 +219,16 @@ class Documents {
 	 */
 	public static function url( $order, $format, $admin = true ) {
 		$args = array(
-			'action' => 'einvoy_download',
+			'action' => 'paperwing_download',
 			'order'  => $order->get_id(),
 			'format' => $format,
 		);
 		if ( $admin ) {
-			return wp_nonce_url( add_query_arg( $args, admin_url( 'admin-post.php' ) ), 'einvoy_download_' . $order->get_id() );
+			return wp_nonce_url( add_query_arg( $args, admin_url( 'admin-post.php' ) ), 'paperwing_download_' . $order->get_id() );
 		}
-		$args['einvoy_download'] = 1;
+		$args['paperwing_download'] = 1;
 		unset( $args['action'] );
-		return wp_nonce_url( add_query_arg( $args, wc_get_page_permalink( 'myaccount' ) ), 'einvoy_download_' . $order->get_id() );
+		return wp_nonce_url( add_query_arg( $args, wc_get_page_permalink( 'myaccount' ) ), 'paperwing_download_' . $order->get_id() );
 	}
 
 	/**
@@ -262,7 +262,7 @@ class Documents {
 	 * Customer download from My Account.
 	 */
 	public static function front_download() {
-		if ( empty( $_GET['einvoy_download'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- checked in serve().
+		if ( empty( $_GET['paperwing_download'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- checked in serve().
 			return;
 		}
 		self::serve();
@@ -274,16 +274,16 @@ class Documents {
 	private static function serve() {
 		$id     = isset( $_GET['order'] ) ? absint( $_GET['order'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- checked below.
 		$format = isset( $_GET['format'] ) ? sanitize_key( wp_unslash( $_GET['format'] ) ) : 'facturx'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- checked below.
-		if ( ! $id || ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'einvoy_download_' . $id ) ) {
-			wp_die( esc_html__( 'This download link has expired. Open the order again and use the new link.', 'einvoy' ), '', array( 'response' => 403 ) );
+		if ( ! $id || ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'paperwing_download_' . $id ) ) {
+			wp_die( esc_html__( 'This download link has expired. Open the order again and use the new link.', 'paperwing' ), '', array( 'response' => 403 ) );
 		}
 		$order = wc_get_order( $id );
 		if ( ! $order || ! self::can_download( $order ) ) {
-			wp_die( esc_html__( 'You cannot download this invoice.', 'einvoy' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You cannot download this invoice.', 'paperwing' ), '', array( 'response' => 403 ) );
 		}
 		$m = self::model( $order );
 		if ( ! $m || ! in_array( $format, self::available( $m ), true ) ) {
-			wp_die( esc_html__( 'This invoice is not available in that format.', 'einvoy' ), '', array( 'response' => 404 ) );
+			wp_die( esc_html__( 'This invoice is not available in that format.', 'paperwing' ), '', array( 'response' => 404 ) );
 		}
 		$bytes = self::render( $m, $format );
 		$f     = Settings::formats();

@@ -3,10 +3,10 @@
  * The readable invoice: lays the model out on A4 and embeds the Factur-X (EN 16931) XML, which
  * makes the file a ZUGFeRD 2 / Factur-X hybrid invoice.
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
-namespace Einvoy;
+namespace Paperwing;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -91,7 +91,7 @@ class Invoice_Pdf {
 	 */
 	private function build( array $m ) {
 		$this->m   = $m;
-		$dir       = EINVOY_DIR . 'assets/fonts/';
+		$dir       = PAPERWING_DIR . 'assets/fonts/';
 		$this->pdf = new Pdf(
 			array(
 				'regular' => $dir . 'Inter-Regular.ttf',
@@ -99,7 +99,7 @@ class Invoice_Pdf {
 			)
 		);
 		$credit    = Model::CREDIT_NOTE === $m['type'];
-		$title     = $credit ? __( 'Credit note', 'einvoy' ) : __( 'Invoice', 'einvoy' );
+		$title     = $credit ? __( 'Credit note', 'paperwing' ) : __( 'Invoice', 'paperwing' );
 
 		$this->pdf->meta = array(
 			'title'   => $title . ' ' . $m['number'],
@@ -123,7 +123,7 @@ class Invoice_Pdf {
 				'conformance' => 'EN 16931',
 			)
 		);
-		return $this->pdf->output( EINVOY_DIR . 'assets/icc/sRGB-v2-micro.icc' );
+		return $this->pdf->output( PAPERWING_DIR . 'assets/icc/sRGB-v2-micro.icc' );
 	}
 
 	/**
@@ -184,13 +184,13 @@ class Invoice_Pdf {
 
 		$p->text( self::RIGHT, 62, $title, 'bold', 22, self::INK, 'right' );
 		$meta = array(
-			( Model::CREDIT_NOTE === $m['type'] ? __( 'Credit note number', 'einvoy' ) : __( 'Invoice number', 'einvoy' ) ) => $m['number'],
-			__( 'Date', 'einvoy' )             => $this->date( $m['issue_date'] ),
-			__( 'Due date', 'einvoy' )         => Model::CREDIT_NOTE === $m['type'] ? '' : $this->date( $m['due_date'] ),
-			__( 'Delivery date', 'einvoy' )    => $this->date( $m['delivery']['date'] ),
-			__( 'Order', 'einvoy' )            => isset( $m['order_number'] ) ? (string) $m['order_number'] : '',
-			__( 'Buyer reference', 'einvoy' )  => ( isset( $m['order_number'] ) ? (string) $m['order_number'] : '' ) !== $m['buyer_reference'] ? $m['buyer_reference'] : '',
-			__( 'Corrects invoice', 'einvoy' ) => ! empty( $m['preceding']['number'] ) ? $m['preceding']['number'] : '',
+			( Model::CREDIT_NOTE === $m['type'] ? __( 'Credit note number', 'paperwing' ) : __( 'Invoice number', 'paperwing' ) ) => $m['number'],
+			__( 'Date', 'paperwing' )             => $this->date( $m['issue_date'] ),
+			__( 'Due date', 'paperwing' )         => Model::CREDIT_NOTE === $m['type'] ? '' : $this->date( $m['due_date'] ),
+			__( 'Delivery date', 'paperwing' )    => $this->date( $m['delivery']['date'] ),
+			__( 'Order', 'paperwing' )            => isset( $m['order_number'] ) ? (string) $m['order_number'] : '',
+			__( 'Buyer reference', 'paperwing' )  => ( isset( $m['order_number'] ) ? (string) $m['order_number'] : '' ) !== $m['buyer_reference'] ? $m['buyer_reference'] : '',
+			__( 'Corrects invoice', 'paperwing' ) => ! empty( $m['preceding']['number'] ) ? $m['preceding']['number'] : '',
 		);
 		$my   = 84;
 		foreach ( $meta as $label => $value ) {
@@ -204,7 +204,7 @@ class Invoice_Pdf {
 
 		$y = max( $y, $my ) + 18;
 		$b = $m['buyer'];
-		$p->text( self::LEFT, $y, Model::CREDIT_NOTE === $m['type'] ? __( 'Credited to', 'einvoy' ) : __( 'Bill to', 'einvoy' ), 'bold', 8, self::MUTED );
+		$p->text( self::LEFT, $y, Model::CREDIT_NOTE === $m['type'] ? __( 'Credited to', 'paperwing' ) : __( 'Bill to', 'paperwing' ), 'bold', 8, self::MUTED );
 		$y += 14;
 		$p->text( self::LEFT, $y, $b['name'], 'bold', 10.5, self::INK );
 		$y += 14;
@@ -214,14 +214,14 @@ class Invoice_Pdf {
 		}
 		if ( '' !== $b['vat_id'] ) {
 			/* translators: %s: VAT ID. */
-			$p->text( self::LEFT, $y, sprintf( __( 'VAT ID: %s', 'einvoy' ), $b['vat_id'] ), 'regular', 9, self::INK );
+			$p->text( self::LEFT, $y, sprintf( __( 'VAT ID: %s', 'paperwing' ), $b['vat_id'] ), 'regular', 9, self::INK );
 			$y += 12.5;
 		}
 
 		$d = $m['delivery'];
 		if ( ! empty( $d['address']['country'] ) ) {
 			$dy = $y - 12.5 * ( count( self::address_lines( $b ) ) + ( '' !== $b['vat_id'] ? 1 : 0 ) ) - 28;
-			$p->text( 300, $dy, __( 'Deliver to', 'einvoy' ), 'bold', 8, self::MUTED );
+			$p->text( 300, $dy, __( 'Deliver to', 'paperwing' ), 'bold', 8, self::MUTED );
 			$dy += 14;
 			if ( '' !== $d['name'] ) {
 				$p->text( 300, $dy, $d['name'], 'bold', 10.5, self::INK );
@@ -259,11 +259,11 @@ class Invoice_Pdf {
 		$c = self::cols();
 		$p->rect( self::LEFT, $this->y, self::RIGHT - self::LEFT, 22, self::TINT );
 		$ty = $this->y + 14.5;
-		$p->text( $c['desc'], $ty, __( 'Description', 'einvoy' ), 'bold', 8, self::MUTED );
-		$p->text( $c['qty'], $ty, __( 'Qty', 'einvoy' ), 'bold', 8, self::MUTED, 'right' );
-		$p->text( $c['price'], $ty, __( 'Unit price', 'einvoy' ), 'bold', 8, self::MUTED, 'right' );
-		$p->text( $c['vat'], $ty, __( 'VAT', 'einvoy' ), 'bold', 8, self::MUTED, 'right' );
-		$p->text( $c['net'], $ty, __( 'Net amount', 'einvoy' ), 'bold', 8, self::MUTED, 'right' );
+		$p->text( $c['desc'], $ty, __( 'Description', 'paperwing' ), 'bold', 8, self::MUTED );
+		$p->text( $c['qty'], $ty, __( 'Qty', 'paperwing' ), 'bold', 8, self::MUTED, 'right' );
+		$p->text( $c['price'], $ty, __( 'Unit price', 'paperwing' ), 'bold', 8, self::MUTED, 'right' );
+		$p->text( $c['vat'], $ty, __( 'VAT', 'paperwing' ), 'bold', 8, self::MUTED, 'right' );
+		$p->text( $c['net'], $ty, __( 'Net amount', 'paperwing' ), 'bold', 8, self::MUTED, 'right' );
 		$this->y += 22;
 	}
 
@@ -293,7 +293,7 @@ class Invoice_Pdf {
 			$extra = array();
 			if ( '' !== (string) $l['sku'] ) {
 				/* translators: %s: product SKU. */
-				$extra[] = sprintf( __( 'SKU %s', 'einvoy' ), $l['sku'] );
+				$extra[] = sprintf( __( 'SKU %s', 'paperwing' ), $l['sku'] );
 			}
 			if ( '' !== (string) $l['description'] ) {
 				$extra = array_merge( $extra, $p->wrap( $l['description'], 'regular', 7.5, $c['qty'] - $c['desc'] - 50 ) );
@@ -341,34 +341,34 @@ class Invoice_Pdf {
 	private function totals() {
 		$m = $this->m;
 		$t = $m['totals'];
-		$this->total_row( __( 'Sum of lines', 'einvoy' ), $this->money( $t['lines'] ) );
+		$this->total_row( __( 'Sum of lines', 'paperwing' ), $this->money( $t['lines'] ) );
 		foreach ( $m['allowances'] as $a ) {
-			$this->total_row( ( '' !== $a['reason'] ? $a['reason'] : __( 'Discount', 'einvoy' ) ) . ' (' . self::vat_label( $a['category'], $a['rate'] ) . ')', '-' . $this->money( $a['amount_cents'] ) );
+			$this->total_row( ( '' !== $a['reason'] ? $a['reason'] : __( 'Discount', 'paperwing' ) ) . ' (' . self::vat_label( $a['category'], $a['rate'] ) . ')', '-' . $this->money( $a['amount_cents'] ) );
 		}
 		foreach ( $m['charges'] as $c ) {
-			$this->total_row( ( '' !== $c['reason'] ? $c['reason'] : __( 'Charge', 'einvoy' ) ) . ' (' . self::vat_label( $c['category'], $c['rate'] ) . ')', $this->money( $c['amount_cents'] ) );
+			$this->total_row( ( '' !== $c['reason'] ? $c['reason'] : __( 'Charge', 'paperwing' ) ) . ' (' . self::vat_label( $c['category'], $c['rate'] ) . ')', $this->money( $c['amount_cents'] ) );
 		}
-		$this->total_row( __( 'Total without VAT', 'einvoy' ), $this->money( $t['exclusive'] ) );
+		$this->total_row( __( 'Total without VAT', 'paperwing' ), $this->money( $t['exclusive'] ) );
 		foreach ( $m['breakdown'] as $g ) {
 			if ( 'S' === $g['category'] ) {
 				/* translators: 1: VAT rate, 2: taxable amount. */
-				$label = sprintf( __( 'VAT %1$s of %2$s', 'einvoy' ), Model::decimal( $g['rate'], 2 ) . '%', $this->money( $g['taxable'] ) );
+				$label = sprintf( __( 'VAT %1$s of %2$s', 'paperwing' ), Model::decimal( $g['rate'], 2 ) . '%', $this->money( $g['taxable'] ) );
 			} else {
 				/* translators: 1: VAT category code, 2: taxable amount. */
-				$label = sprintf( __( 'VAT %1$s on %2$s', 'einvoy' ), self::vat_label( $g['category'], 0 ), $this->money( $g['taxable'] ) );
+				$label = sprintf( __( 'VAT %1$s on %2$s', 'paperwing' ), self::vat_label( $g['category'], 0 ), $this->money( $g['taxable'] ) );
 			}
 			$this->total_row( $label, $this->money( $g['tax'] ) );
 		}
 		if ( $t['rounding'] ) {
-			$this->total_row( __( 'Rounding', 'einvoy' ), $this->money( $t['rounding'] ) );
+			$this->total_row( __( 'Rounding', 'paperwing' ), $this->money( $t['rounding'] ) );
 		}
 		$this->room( 26 );
 		$this->pdf->hline( 300, self::RIGHT, $this->y + 2, self::INK, 0.8 );
 		$this->y += 6;
-		$this->total_row( __( 'Total', 'einvoy' ), $this->money( $t['inclusive'] + $t['rounding'] ), true );
+		$this->total_row( __( 'Total', 'paperwing' ), $this->money( $t['inclusive'] + $t['rounding'] ), true );
 		if ( $t['prepaid'] ) {
-			$this->total_row( __( 'Paid', 'einvoy' ), '-' . $this->money( $t['prepaid'] ) );
-			$this->total_row( __( 'Amount due', 'einvoy' ), $this->money( $t['payable'] ), true );
+			$this->total_row( __( 'Paid', 'paperwing' ), '-' . $this->money( $t['prepaid'] ) );
+			$this->total_row( __( 'Amount due', 'paperwing' ), $this->money( $t['payable'] ), true );
 		}
 		$this->y += 10;
 	}
@@ -388,9 +388,9 @@ class Invoice_Pdf {
 		$pay = $m['payment'];
 		if ( '' !== $pay['iban'] && $m['totals']['payable'] > 0 ) {
 			/* translators: 1: IBAN, 2: BIC. */
-			$block[] = trim( sprintf( __( 'Bank transfer to IBAN %1$s %2$s', 'einvoy' ), chunk_split( str_replace( ' ', '', $pay['iban'] ), 4, ' ' ), '' !== $pay['bic'] ? '(BIC ' . $pay['bic'] . ')' : '' ) );
+			$block[] = trim( sprintf( __( 'Bank transfer to IBAN %1$s %2$s', 'paperwing' ), chunk_split( str_replace( ' ', '', $pay['iban'] ), 4, ' ' ), '' !== $pay['bic'] ? '(BIC ' . $pay['bic'] . ')' : '' ) );
 			/* translators: %s: payment reference. */
-			$block[] = sprintf( __( 'Payment reference: %s', 'einvoy' ), $pay['reference'] );
+			$block[] = sprintf( __( 'Payment reference: %s', 'paperwing' ), $pay['reference'] );
 		}
 		if ( '' !== $m['payment_terms'] ) {
 			$block[] = $m['payment_terms'];
@@ -417,16 +417,16 @@ class Invoice_Pdf {
 		$legal = array_filter(
 			array(
 				$s['name'],
-				'' !== $s['vat_id'] ? sprintf( /* translators: %s: VAT ID. */ __( 'VAT ID %s', 'einvoy' ), $s['vat_id'] ) : '',
-				'' !== $s['tax_number'] ? sprintf( /* translators: %s: tax number. */ __( 'Tax number %s', 'einvoy' ), $s['tax_number'] ) : '',
-				'' !== $s['legal_id'] && '' === $s['legal_info'] ? sprintf( /* translators: %s: company registration number. */ __( 'Company number %s', 'einvoy' ), $s['legal_id'] ) : '',
+				'' !== $s['vat_id'] ? sprintf( /* translators: %s: VAT ID. */ __( 'VAT ID %s', 'paperwing' ), $s['vat_id'] ) : '',
+				'' !== $s['tax_number'] ? sprintf( /* translators: %s: tax number. */ __( 'Tax number %s', 'paperwing' ), $s['tax_number'] ) : '',
+				'' !== $s['legal_id'] && '' === $s['legal_info'] ? sprintf( /* translators: %s: company registration number. */ __( 'Company number %s', 'paperwing' ), $s['legal_id'] ) : '',
 			)
 		);
 		$lines = $p->wrap( implode( ' · ', $legal ), 'regular', 7.5, 400 );
 		if ( '' !== $s['legal_info'] ) {
 			$lines = array_merge( $lines, $p->wrap( $s['legal_info'], 'regular', 7.5, 400 ) );
 		}
-		$lines[] = __( 'This PDF carries the invoice data as Factur-X / ZUGFeRD (EN 16931).', 'einvoy' );
+		$lines[] = __( 'This PDF carries the invoice data as Factur-X / ZUGFeRD (EN 16931).', 'paperwing' );
 		$n       = $p->page_count();
 		for ( $i = 0; $i < $n; $i++ ) {
 			$p->set_page( $i );
@@ -437,7 +437,7 @@ class Invoice_Pdf {
 				$y += 10;
 			}
 			/* translators: 1: page number, 2: number of pages. */
-			$p->text( self::RIGHT, 802, sprintf( __( 'Page %1$d of %2$d', 'einvoy' ), $i + 1, $n ), 'regular', 7.5, self::MUTED, 'right' );
+			$p->text( self::RIGHT, 802, sprintf( __( 'Page %1$d of %2$d', 'paperwing' ), $i + 1, $n ), 'regular', 7.5, self::MUTED, 'right' );
 		}
 	}
 }

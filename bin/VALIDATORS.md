@@ -1,6 +1,6 @@
 # Validators
 
-Einvoy checks every format it writes against the official validators. They are not shipped in the
+Paperwing checks every format it writes against the official validators. They are not shipped in the
 plugin (`/bin` is export-ignored); `bin/fetch-validators.sh` downloads these pinned versions in CI
 and on a developer machine.
 

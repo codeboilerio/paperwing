@@ -2,10 +2,10 @@
 /**
  * Invoice downloads in My Account.
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
-namespace Einvoy;
+namespace Paperwing;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -31,9 +31,9 @@ class Account {
 	 */
 	public static function list_action( $actions, $order ) {
 		if ( Documents::get( $order ) ) {
-			$actions['einvoy'] = array(
+			$actions['paperwing'] = array(
 				'url'  => Documents::url( $order, 'facturx', false ),
-				'name' => __( 'Invoice', 'einvoy' ),
+				'name' => __( 'Invoice', 'paperwing' ),
 			);
 		}
 		return $actions;
@@ -54,7 +54,7 @@ class Account {
 		}
 		$formats = Settings::formats();
 		/* translators: %s: invoice number. */
-		echo '<section class="einvoy-account"><h2>' . esc_html( sprintf( __( 'Invoice %s', 'einvoy' ), $m['number'] ) ) . '</h2><ul>';
+		echo '<section class="paperwing-account"><h2>' . esc_html( sprintf( __( 'Invoice %s', 'paperwing' ), $m['number'] ) ) . '</h2><ul>';
 		foreach ( Documents::available( $m ) as $f ) {
 			echo '<li><a href="' . esc_url( Documents::url( $order, $f, false ) ) . '">' . esc_html( $formats[ $f ]['label'] ) . '</a></li>';
 		}

@@ -3,10 +3,10 @@
  * Gap-free invoice numbers. The counter is increased in one SQL statement, so two orders paid at
  * the same moment never get the same number.
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
-namespace Einvoy;
+namespace Paperwing;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -30,7 +30,7 @@ class Numbering {
 	 * @return string
 	 */
 	public static function option( $series ) {
-		return 'einvoy_next_' . sanitize_key( $series );
+		return 'paperwing_next_' . sanitize_key( $series );
 	}
 
 	/**

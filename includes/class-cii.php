@@ -3,10 +3,10 @@
  * UN/CEFACT Cross Industry Invoice (D16B) writer: XRechnung 3.0 (CII syntax) and the
  * ZUGFeRD 2 / Factur-X EN 16931 profile. Written from EN 16931-3-3 and the Factur-X specification.
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
-namespace Einvoy;
+namespace Paperwing;
 
 defined( 'ABSPATH' ) || exit;
 

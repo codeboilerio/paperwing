@@ -5,10 +5,10 @@
  * extension schema, and the invoice XML as an associated file. Written from ISO 32000-1,
  * ISO 19005-3 and the Factur-X 1.0 / ZUGFeRD 2 specification.
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
-namespace Einvoy;
+namespace Paperwing;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -339,8 +339,8 @@ class Pdf {
 			. ( '' !== $this->meta['author'] ? '<dc:creator><rdf:Seq><rdf:li>' . self::x( $this->meta['author'] ) . '</rdf:li></rdf:Seq></dc:creator>' : '' )
 			. ( '' !== $this->meta['subject'] ? '<dc:description><rdf:Alt><rdf:li xml:lang="x-default">' . self::x( $this->meta['subject'] ) . '</rdf:li></rdf:Alt></dc:description>' : '' )
 			. '</rdf:Description>' . "\n"
-			. '<rdf:Description rdf:about="" xmlns:xmp="http://ns.adobe.com/xap/1.0/"><xmp:CreatorTool>Einvoy</xmp:CreatorTool><xmp:CreateDate>' . $date . '</xmp:CreateDate><xmp:ModifyDate>' . $date . '</xmp:ModifyDate><xmp:MetadataDate>' . $date . '</xmp:MetadataDate></rdf:Description>' . "\n"
-			. '<rdf:Description rdf:about="" xmlns:pdf="http://ns.adobe.com/pdf/1.3/"><pdf:Producer>Einvoy</pdf:Producer></rdf:Description>' . "\n";
+			. '<rdf:Description rdf:about="" xmlns:xmp="http://ns.adobe.com/xap/1.0/"><xmp:CreatorTool>Paperwing</xmp:CreatorTool><xmp:CreateDate>' . $date . '</xmp:CreateDate><xmp:ModifyDate>' . $date . '</xmp:ModifyDate><xmp:MetadataDate>' . $date . '</xmp:MetadataDate></rdf:Description>' . "\n"
+			. '<rdf:Description rdf:about="" xmlns:pdf="http://ns.adobe.com/pdf/1.3/"><pdf:Producer>Paperwing</pdf:Producer></rdf:Description>' . "\n";
 		if ( $fx ) {
 			$x .= '<rdf:Description rdf:about="" xmlns:fx="urn:factur-x:pdfa:CrossIndustryDocument:invoice:1p0#">'
 				. '<fx:DocumentType>' . self::x( $fx['type'] ) . '</fx:DocumentType><fx:DocumentFileName>' . self::x( $this->attachment['name'] ) . '</fx:DocumentFileName>'
@@ -483,7 +483,7 @@ class Pdf {
 			'<< /Title ' . self::pdf_string( $this->meta['title'] )
 			. ( '' !== $this->meta['author'] ? ' /Author ' . self::pdf_string( $this->meta['author'] ) : '' )
 			. ( '' !== $this->meta['subject'] ? ' /Subject ' . self::pdf_string( $this->meta['subject'] ) : '' )
-			. ' /Creator (Einvoy) /Producer (Einvoy) /CreationDate (' . $pdf_date . ') /ModDate (' . $pdf_date . ') >>'
+			. ' /Creator (Paperwing) /Producer (Paperwing) /CreationDate (' . $pdf_date . ') /ModDate (' . $pdf_date . ') >>'
 		);
 
 		$out     = "%PDF-1.7\n%\xE2\xE3\xCF\xD3\n";

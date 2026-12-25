@@ -5,10 +5,10 @@
  * Files are written to a private folder in uploads just long enough for wp_mail() to read them and
  * removed by an hourly clean-up.
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
-namespace Einvoy;
+namespace Paperwing;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Emails {
 
-	const CLEANUP = 'einvoy_cleanup_tmp';
+	const CLEANUP = 'paperwing_cleanup_tmp';
 
 	/**
 	 * Hooks.
@@ -37,18 +37,18 @@ class Emails {
 	 */
 	public static function choices() {
 		$out = array(
-			'customer_processing_order' => __( 'Processing order', 'einvoy' ),
-			'customer_completed_order'  => __( 'Completed order', 'einvoy' ),
-			'customer_invoice'          => __( 'Order details (sent from the order screen)', 'einvoy' ),
-			'customer_on_hold_order'    => __( 'Order on hold', 'einvoy' ),
-			'new_order'                 => __( 'New order (to the shop)', 'einvoy' ),
+			'customer_processing_order' => __( 'Processing order', 'paperwing' ),
+			'customer_completed_order'  => __( 'Completed order', 'paperwing' ),
+			'customer_invoice'          => __( 'Order details (sent from the order screen)', 'paperwing' ),
+			'customer_on_hold_order'    => __( 'Order on hold', 'paperwing' ),
+			'new_order'                 => __( 'New order (to the shop)', 'paperwing' ),
 		);
 		/**
 		 * Filter the emails offered for attachments.
 		 *
 		 * @param array $out Email id => title.
 		 */
-		return apply_filters( 'einvoy_email_choices', $out );
+		return apply_filters( 'paperwing_email_choices', $out );
 	}
 
 	/**
@@ -111,7 +111,7 @@ class Emails {
 		if ( ! empty( $up['error'] ) ) {
 			return false;
 		}
-		$dir = trailingslashit( $up['basedir'] ) . 'einvoy-tmp';
+		$dir = trailingslashit( $up['basedir'] ) . 'paperwing-tmp';
 		if ( ! is_dir( $dir ) && ! wp_mkdir_p( $dir ) ) {
 			return false;
 		}

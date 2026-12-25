@@ -15,9 +15,9 @@ foreach ( $cases as $key => $c ) {
 	foreach ( $c['items'] as $s => $q ) { $order->add_product( $sku( $s ), $q ); }
 	$order->set_address( $c['addr'], 'billing' );
 	$order->set_address( $c['addr'], 'shipping' );
-	if ( ! empty( $c['vat'] ) ) { $order->update_meta_data( '_billing_einvoy_vat_id', $c['vat'] ); }
-	if ( ! empty( $c['ref'] ) ) { $order->update_meta_data( '_billing_einvoy_buyer_ref', $c['ref'] ); }
-	if ( ! empty( $c['peppol'] ) ) { $order->update_meta_data( '_billing_einvoy_peppol_id', $c['peppol'] ); }
+	if ( ! empty( $c['vat'] ) ) { $order->update_meta_data( '_billing_paperwing_vat_id', $c['vat'] ); }
+	if ( ! empty( $c['ref'] ) ) { $order->update_meta_data( '_billing_paperwing_buyer_ref', $c['ref'] ); }
+	if ( ! empty( $c['peppol'] ) ) { $order->update_meta_data( '_billing_paperwing_peppol_id', $c['peppol'] ); }
 	if ( $c['ship'] ) {
 		$ship = new WC_Order_Item_Shipping();
 		$ship->set_method_title( 'Standard shipping' ); $ship->set_method_id( 'flat_rate' ); $ship->set_total( 5.95 );
@@ -27,7 +27,7 @@ foreach ( $cases as $key => $c ) {
 	$order->set_payment_method_title( 'stripe' === $c['pay'] ? 'Credit card' : ucfirst( $c['pay'] ) );
 	$order->calculate_totals( $c['tax'] );
 	if ( ! empty( $c['coupon'] ) ) {
-		$code = 'einvoy' . $c['coupon'];
+		$code = 'paperwing' . $c['coupon'];
 		if ( ! wc_get_coupon_id_by_code( $code ) ) { $cp = new WC_Coupon(); $cp->set_code( $code ); $cp->set_discount_type( 'percent' ); $cp->set_amount( $c['coupon'] ); $cp->save(); }
 		$order->apply_coupon( $code );
 	}
@@ -35,6 +35,6 @@ foreach ( $cases as $key => $c ) {
 	$order->save();
 	$order->update_status( 'processing' );
 	$order = wc_get_order( $order->get_id() );
-	$out[ $key ] = array( $order->get_id(), $order->get_meta( '_einvoy_number' ), $order->get_total() );
+	$out[ $key ] = array( $order->get_id(), $order->get_meta( '_paperwing_number' ), $order->get_total() );
 }
 foreach ( $out as $k => $v ) { echo $k . ' order ' . $v[0] . ' invoice ' . $v[1] . ' total ' . $v[2] . "\n"; }

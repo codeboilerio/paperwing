@@ -45,8 +45,8 @@ if ( ! get_page_by_path( 'classic-checkout' ) ) {
 	wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Classic checkout', 'post_name' => 'classic-checkout', 'post_content' => '<!-- wp:shortcode -->[woocommerce_checkout]<!-- /wp:shortcode -->' ) );
 	wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Classic cart', 'post_name' => 'classic-cart', 'post_content' => '<!-- wp:shortcode -->[woocommerce_cart]<!-- /wp:shortcode -->' ) );
 }
-// Einvoy settings for a Belgian seller.
-\Einvoy\Settings::save( array(
+// Paperwing settings for a Belgian seller.
+\Paperwing\Settings::save( array(
 	'seller_name' => 'Atelier Lumen BV', 'seller_vat_id' => 'BE0403019261', 'seller_legal_id' => '0403019261', 'seller_legal_scheme' => '0208',
 	'seller_legal_info' => 'RPR Brussels', 'contact_name' => 'Sofie Peeters', 'contact_phone' => '+32 2 555 01 23', 'contact_email' => 'billing@example.test',
 	'iban' => 'BE71096123456769', 'bic' => 'GKCCBEBB', 'bank_account_name' => 'Atelier Lumen BV', 'payment_terms' => 'Payable within 14 days.',
@@ -54,7 +54,7 @@ if ( ! get_page_by_path( 'classic-checkout' ) ) {
 ) );
 // A customer account.
 if ( ! get_user_by( 'login', 'buyer' ) ) {
-	$uid = wp_create_user( 'buyer', 'einvoy-local-buyer', 'buyer@example.test' );
+	$uid = wp_create_user( 'buyer', 'paperwing-local-buyer', 'buyer@example.test' );
 	( new WP_User( $uid ) )->set_role( 'customer' );
 }
 echo "shop ready\n";

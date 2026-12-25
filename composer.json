@@ -1,6 +1,6 @@
 {
-    "name": "codeboiler/einvoy",
-    "description": "Einvoy: EU e-invoices for WooCommerce. Development tooling only; the plugin has no runtime dependencies.",
+    "name": "codeboiler/paperwing",
+    "description": "Paperwing: EU e-invoices for WooCommerce. Development tooling only; the plugin has no runtime dependencies.",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
     "require": {

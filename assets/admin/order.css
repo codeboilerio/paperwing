@@ -1,19 +1,19 @@
-/* Einvoy: order screen box and orders list. Colours from WordPress admin, no brown. */
-.einvoy-box p { margin: 0 0 8px; }
-.einvoy-num strong { font-size: 14px; }
-.einvoy-num span { color: #50575e; margin-left: 4px; }
-.einvoy-files { margin: 0 0 10px; }
-.einvoy-files li { display: flex; gap: 8px; align-items: baseline; margin: 0 0 4px; }
-.einvoy-warn { color: #b32d2e; font-weight: 600; font-size: 12px; }
-.einvoy-checks { margin: 0 0 10px; padding: 8px 10px; background: #f6f7f7; border-left: 3px solid #b32d2e; }
-.einvoy-checks li { margin: 0 0 6px; line-height: 1.4; }
-.einvoy-checks li:last-child { margin-bottom: 0; }
-.einvoy-checks .einvoy-warning { color: #1d2327; }
-.einvoy-checks code { font-size: 11px; padding: 0 3px; background: #fff; }
-.einvoy-ok { color: #00a32a; font-weight: 600; }
-.einvoy-total { border-top: 1px solid #dcdcde; padding-top: 8px; }
-.einvoy-none { color: #8c8f94; }
-.column-einvoy { width: 10ch; }
+/* Paperwing: order screen box and orders list. Colours from WordPress admin, no brown. */
+.paperwing-box p { margin: 0 0 8px; }
+.paperwing-num strong { font-size: 14px; }
+.paperwing-num span { color: #50575e; margin-left: 4px; }
+.paperwing-files { margin: 0 0 10px; }
+.paperwing-files li { display: flex; gap: 8px; align-items: baseline; margin: 0 0 4px; }
+.paperwing-warn { color: #b32d2e; font-weight: 600; font-size: 12px; }
+.paperwing-checks { margin: 0 0 10px; padding: 8px 10px; background: #f6f7f7; border-left: 3px solid #b32d2e; }
+.paperwing-checks li { margin: 0 0 6px; line-height: 1.4; }
+.paperwing-checks li:last-child { margin-bottom: 0; }
+.paperwing-checks .paperwing-warning { color: #1d2327; }
+.paperwing-checks code { font-size: 11px; padding: 0 3px; background: #fff; }
+.paperwing-ok { color: #00a32a; font-weight: 600; }
+.paperwing-total { border-top: 1px solid #dcdcde; padding-top: 8px; }
+.paperwing-none { color: #8c8f94; }
+.column-paperwing { width: 10ch; }
 
 /* Amounts line up. */
-.einvoy-box, .column-einvoy_invoice { font-variant-numeric: tabular-nums; }
+.paperwing-box, .column-paperwing_invoice { font-variant-numeric: tabular-nums; }

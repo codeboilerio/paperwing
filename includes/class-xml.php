@@ -2,10 +2,10 @@
 /**
  * Small DOM helper shared by the UBL and CII writers.
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
-namespace Einvoy;
+namespace Paperwing;
 
 defined( 'ABSPATH' ) || exit;
 

@@ -3,10 +3,10 @@
  * Electronic addresses (BT-34, BT-49): Peppol participant IDs from VAT numbers, and parsing of
  * "scheme:value" input. Scheme codes are from the Peppol Electronic Address Scheme (EAS) code list.
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
-namespace Einvoy;
+namespace Paperwing;
 
 defined( 'ABSPATH' ) || exit;
 

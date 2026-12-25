@@ -4,10 +4,10 @@
  * font program that keeps only the glyphs an invoice uses (other glyph outlines are emptied, so
  * glyph IDs stay the same and the PDF can use them directly as CIDs).
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
-namespace Einvoy;
+namespace Paperwing;
 
 defined( 'ABSPATH' ) || exit;
 

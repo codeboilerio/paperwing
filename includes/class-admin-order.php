@@ -2,10 +2,10 @@
 /**
  * E-invoice box on the order screen (HPOS and legacy), and an orders-list column.
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
-namespace Einvoy;
+namespace Paperwing;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,7 +19,7 @@ class Admin_Order {
 	 */
 	public static function init() {
 		add_action( 'add_meta_boxes', array( __CLASS__, 'box' ), 30 );
-		add_action( 'admin_post_einvoy_order_action', array( __CLASS__, 'action' ) );
+		add_action( 'admin_post_paperwing_order_action', array( __CLASS__, 'action' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'notice' ) );
 		add_filter( 'manage_woocommerce_page_wc-orders_columns', array( __CLASS__, 'column' ) );
@@ -41,7 +41,7 @@ class Admin_Order {
 	 * Register the box.
 	 */
 	public static function box() {
-		add_meta_box( 'einvoy-order', __( 'E-invoice', 'einvoy' ), array( __CLASS__, 'render' ), self::screen(), 'side', 'high' );
+		add_meta_box( 'paperwing-order', __( 'E-invoice', 'paperwing' ), array( __CLASS__, 'render' ), self::screen(), 'side', 'high' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Admin_Order {
 		if ( ! $screen || ( self::screen() !== $screen->id && 'edit-shop_order' !== $screen->id && 'woocommerce_page_wc-orders' !== $screen->id ) ) {
 			return;
 		}
-		wp_enqueue_style( 'einvoy-admin', EINVOY_URL . 'assets/admin/order.css', array(), EINVOY_VERSION );
+		wp_enqueue_style( 'paperwing-admin', PAPERWING_URL . 'assets/admin/order.css', array(), PAPERWING_VERSION );
 	}
 
 	/**
@@ -67,28 +67,28 @@ class Admin_Order {
 		if ( ! $order ) {
 			return;
 		}
-		echo '<div class="einvoy-box">';
+		echo '<div class="paperwing-box">';
 		$rec = Documents::get( $order );
 		if ( ! $rec ) {
 			if ( ! Documents::eligible( $order ) ) {
-				echo '<p>' . esc_html__( 'This order does not get an e-invoice.', 'einvoy' ) . '</p></div>';
+				echo '<p>' . esc_html__( 'This order does not get an e-invoice.', 'paperwing' ) . '</p></div>';
 				return;
 			}
 			$statuses = array_map( 'wc_get_order_status_name', (array) Settings::get( 'issue_on' ) );
 			echo '<p>' . esc_html(
 				sprintf(
 					/* translators: %s: order statuses, comma separated. */
-					__( 'No invoice yet. One is issued when the order becomes %s.', 'einvoy' ),
+					__( 'No invoice yet. One is issued when the order becomes %s.', 'paperwing' ),
 					implode( ', ', $statuses )
 				)
 			) . '</p>';
-			self::button( $order, 'issue', __( 'Issue invoice now', 'einvoy' ), 'button-primary' );
+			self::button( $order, 'issue', __( 'Issue invoice now', 'paperwing' ), 'button-primary' );
 			echo '</div>';
 			return;
 		}
 		$m = Model::finalize( $rec['model'] );
-		echo '<p class="einvoy-num"><strong>' . esc_html( $rec['number'] ) . '</strong> <span>' . esc_html( date_i18n( get_option( 'date_format' ), strtotime( $rec['date'] ) ) ) . '</span></p>';
-		echo '<ul class="einvoy-files">';
+		echo '<p class="paperwing-num"><strong>' . esc_html( $rec['number'] ) . '</strong> <span>' . esc_html( date_i18n( get_option( 'date_format' ), strtotime( $rec['date'] ) ) ) . '</span></p>';
+		echo '<ul class="paperwing-files">';
 		$formats = Settings::formats();
 		foreach ( Documents::available( $m ) as $f ) {
 			echo '<li><a href="' . esc_url( Documents::url( $order, $f ) ) . '">' . esc_html( $formats[ $f ]['short'] ) . '</a>';
@@ -101,7 +101,7 @@ class Admin_Order {
 			);
 			if ( $errors ) {
 				/* translators: %d: number of problems. */
-				echo ' <span class="einvoy-warn">' . esc_html( sprintf( _n( '%d problem', '%d problems', count( $errors ), 'einvoy' ), count( $errors ) ) ) . '</span>';
+				echo ' <span class="paperwing-warn">' . esc_html( sprintf( _n( '%d problem', '%d problems', count( $errors ), 'paperwing' ), count( $errors ) ) ) . '</span>';
 			}
 			echo '</li>';
 		}
@@ -114,24 +114,24 @@ class Admin_Order {
 			}
 		}
 		if ( $all ) {
-			echo '<ul class="einvoy-checks">';
+			echo '<ul class="paperwing-checks">';
 			foreach ( $all as $c ) {
-				echo '<li class="einvoy-' . esc_attr( $c['level'] ) . '"><code>' . esc_html( $c['rule'] ) . '</code> ' . esc_html( $c['message'] ) . '</li>';
+				echo '<li class="paperwing-' . esc_attr( $c['level'] ) . '"><code>' . esc_html( $c['rule'] ) . '</code> ' . esc_html( $c['message'] ) . '</li>';
 			}
 			echo '</ul>';
 		} else {
-			echo '<p class="einvoy-ok">' . esc_html__( 'All checks passed.', 'einvoy' ) . '</p>';
+			echo '<p class="paperwing-ok">' . esc_html__( 'All checks passed.', 'paperwing' ) . '</p>';
 		}
-		echo '<p class="einvoy-total">' . esc_html__( 'Total', 'einvoy' ) . ' <strong>' . esc_html( Model::money( $m['totals']['inclusive'] ) . ' ' . $m['currency'] ) . '</strong></p>';
-		self::button( $order, 'rebuild', __( 'Rebuild from order', 'einvoy' ), '' );
-		echo '<p class="description">' . esc_html__( 'Rebuild reads the order and your settings again. The number and date stay the same.', 'einvoy' ) . '</p>';
+		echo '<p class="paperwing-total">' . esc_html__( 'Total', 'paperwing' ) . ' <strong>' . esc_html( Model::money( $m['totals']['inclusive'] ) . ' ' . $m['currency'] ) . '</strong></p>';
+		self::button( $order, 'rebuild', __( 'Rebuild from order', 'paperwing' ), '' );
+		echo '<p class="description">' . esc_html__( 'Rebuild reads the order and your settings again. The number and date stay the same.', 'paperwing' ) . '</p>';
 		/**
 		 * Fires at the end of the e-invoice box (Pro adds sending and status here).
 		 *
 		 * @param \WC_Order $order Order.
 		 * @param array     $m     Finalized model.
 		 */
-		do_action( 'einvoy_order_box', $order, $m );
+		do_action( 'paperwing_order_box', $order, $m );
 		echo '</div>';
 	}
 
@@ -157,13 +157,13 @@ class Admin_Order {
 		$url = wp_nonce_url(
 			add_query_arg(
 				array(
-					'action' => 'einvoy_order_action',
+					'action' => 'paperwing_order_action',
 					'do'     => $act,
 					'order'  => $order->get_id(),
 				),
 				admin_url( 'admin-post.php' )
 			),
-			'einvoy_order_' . $order->get_id()
+			'paperwing_order_' . $order->get_id()
 		);
 		echo '<p><a class="button ' . esc_attr( $css ) . '" href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></p>';
 	}
@@ -173,13 +173,13 @@ class Admin_Order {
 	 */
 	public static function action() {
 		$id = isset( $_GET['order'] ) ? absint( $_GET['order'] ) : 0;
-		check_admin_referer( 'einvoy_order_' . $id );
+		check_admin_referer( 'paperwing_order_' . $id );
 		if ( ! current_user_can( 'edit_shop_orders' ) ) {
-			wp_die( esc_html__( 'You cannot change this order.', 'einvoy' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You cannot change this order.', 'paperwing' ), '', array( 'response' => 403 ) );
 		}
 		$order = wc_get_order( $id );
 		if ( ! $order ) {
-			wp_die( esc_html__( 'Order not found.', 'einvoy' ), '', array( 'response' => 404 ) );
+			wp_die( esc_html__( 'Order not found.', 'paperwing' ), '', array( 'response' => 404 ) );
 		}
 		$do  = isset( $_GET['do'] ) ? sanitize_key( $_GET['do'] ) : '';
 		$msg = '';
@@ -190,7 +190,7 @@ class Admin_Order {
 			Documents::rebuild( $order );
 			$msg = 'rebuilt';
 		}
-		wp_safe_redirect( add_query_arg( 'einvoy_msg', $msg, $order->get_edit_order_url() ) );
+		wp_safe_redirect( add_query_arg( 'paperwing_msg', $msg, $order->get_edit_order_url() ) );
 		exit;
 	}
 
@@ -198,10 +198,10 @@ class Admin_Order {
 	 * Notice after an action.
 	 */
 	public static function notice() {
-		$msg = isset( $_GET['einvoy_msg'] ) ? sanitize_key( $_GET['einvoy_msg'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+		$msg = isset( $_GET['paperwing_msg'] ) ? sanitize_key( $_GET['paperwing_msg'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
 		$map = array(
-			'issued'  => __( 'Invoice issued.', 'einvoy' ),
-			'rebuilt' => __( 'Invoice rebuilt from the order. The number and date are unchanged.', 'einvoy' ),
+			'issued'  => __( 'Invoice issued.', 'paperwing' ),
+			'rebuilt' => __( 'Invoice rebuilt from the order. The number and date are unchanged.', 'paperwing' ),
 		);
 		if ( isset( $map[ $msg ] ) ) {
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $map[ $msg ] ) . '</p></div>';
@@ -219,11 +219,11 @@ class Admin_Order {
 		foreach ( $cols as $k => $v ) {
 			$out[ $k ] = $v;
 			if ( 'order_total' === $k ) {
-				$out['einvoy'] = __( 'Invoice', 'einvoy' );
+				$out['paperwing'] = __( 'Invoice', 'paperwing' );
 			}
 		}
-		if ( ! isset( $out['einvoy'] ) ) {
-			$out['einvoy'] = __( 'Invoice', 'einvoy' );
+		if ( ! isset( $out['paperwing'] ) ) {
+			$out['paperwing'] = __( 'Invoice', 'paperwing' );
 		}
 		return $out;
 	}
@@ -235,13 +235,13 @@ class Admin_Order {
 	 * @param int|\WC_Order $post_or_order Post id or order.
 	 */
 	public static function cell( $col, $post_or_order ) {
-		if ( 'einvoy' !== $col ) {
+		if ( 'paperwing' !== $col ) {
 			return;
 		}
 		$order = $post_or_order instanceof \WC_Order ? $post_or_order : wc_get_order( $post_or_order );
 		$rec   = $order ? Documents::get( $order ) : null;
 		if ( ! $rec ) {
-			echo '<span class="einvoy-none" aria-label="' . esc_attr__( 'No invoice', 'einvoy' ) . '">–</span>';
+			echo '<span class="paperwing-none" aria-label="' . esc_attr__( 'No invoice', 'paperwing' ) . '">–</span>';
 			return;
 		}
 		echo '<a href="' . esc_url( Documents::url( $order, 'facturx' ) ) . '">' . esc_html( $rec['number'] ) . '</a>';

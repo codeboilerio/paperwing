@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="Einvoy">
-	<description>WordPress coding standards for Einvoy.</description>
+<ruleset name="Paperwing">
+	<description>WordPress coding standards for Paperwing.</description>
 	<file>.</file>
 	<exclude-pattern>/vendor/*</exclude-pattern>
 	<exclude-pattern>/tests/*</exclude-pattern>
@@ -20,7 +20,7 @@
 	</rule>
 	<rule ref="WordPress.WP.I18n">
 		<properties>
-			<property name="text_domain" type="array" value="einvoy"/>
+			<property name="text_domain" type="array" value="paperwing"/>
 		</properties>
 	</rule>
 	<!-- Hook callbacks must accept the arguments WordPress passes, used or not. -->

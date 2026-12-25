@@ -3,10 +3,10 @@
  * UBL 2.1 writer: Peppol BIS Billing 3.0 and XRechnung 3.0 (UBL syntax), invoices and credit notes.
  * Written from the OASIS UBL 2.1 schema, EN 16931-3-2 and the Peppol BIS Billing 3.0 specification.
  *
- * @package Einvoy
+ * @package Paperwing
  */
 
-namespace Einvoy;
+namespace Paperwing;
 
 defined( 'ABSPATH' ) || exit;
 
