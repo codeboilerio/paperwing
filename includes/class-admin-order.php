@@ -54,7 +54,13 @@ class Admin_Order {
 		if ( ! $screen || ( self::screen() !== $screen->id && 'edit-shop_order' !== $screen->id && 'woocommerce_page_wc-orders' !== $screen->id ) ) {
 			return;
 		}
-		wp_enqueue_style( 'paperwing-admin', PAPERWING_URL . 'assets/admin/order.css', array(), PAPERWING_VERSION );
+		$deps = array();
+		if ( self::screen() === $screen->id ) {
+			// The kit styles only our own box (it is scoped to .cb); the orders list keeps WooCommerce's look.
+			Admin_UI::enqueue();
+			$deps = array( 'paperwing-cb-ui' );
+		}
+		wp_enqueue_style( 'paperwing-admin', PAPERWING_URL . 'assets/admin/order.css', $deps, PAPERWING_VERSION );
 	}
 
 	/**
@@ -67,27 +73,31 @@ class Admin_Order {
 		if ( ! $order ) {
 			return;
 		}
-		echo '<div class="paperwing-box">';
+		echo '<div class="cb paperwing-box" data-theme="light">';
 		$rec = Documents::get( $order );
 		if ( ! $rec ) {
 			if ( ! Documents::eligible( $order ) ) {
 				echo '<p>' . esc_html__( 'This order does not get an e-invoice.', 'paperwing' ) . '</p></div>';
 				return;
 			}
-			$statuses = array_map( 'wc_get_order_status_name', (array) Settings::get( 'issue_on' ) );
-			echo '<p>' . esc_html(
-				sprintf(
-					/* translators: %s: order statuses, comma separated. */
-					__( 'No invoice yet. One is issued when the order becomes %s.', 'paperwing' ),
-					implode( ', ', $statuses )
-				)
-			) . '</p>';
-			self::button( $order, 'issue', __( 'Issue invoice now', 'paperwing' ), 'button-primary' );
+			$statuses = array_map( 'wc_get_order_status_name', Admin_UI::filled( Settings::get( 'issue_on' ) ) );
+			if ( $statuses ) {
+				echo '<p>' . esc_html(
+					sprintf(
+						/* translators: %s: order statuses, comma separated. */
+						__( 'No invoice yet. One is issued when the order becomes %s.', 'paperwing' ),
+						implode( ', ', $statuses )
+					)
+				) . '</p>';
+			} else {
+				echo '<p>' . esc_html__( 'No invoice yet. Automatic issuing is off, so issue it here.', 'paperwing' ) . '</p>';
+			}
+			self::button( $order, 'issue', __( 'Issue invoice now', 'paperwing' ), '' );
 			echo '</div>';
 			return;
 		}
 		$m = Model::finalize( $rec['model'] );
-		echo '<p class="paperwing-num"><strong>' . esc_html( $rec['number'] ) . '</strong> <span>' . esc_html( date_i18n( get_option( 'date_format' ), strtotime( $rec['date'] ) ) ) . '</span></p>';
+		echo '<p class="paperwing-num"><strong>' . esc_html( $rec['number'] ) . '</strong> <span>' . esc_html( Admin_UI::date( isset( $rec['date'] ) ? $rec['date'] : '' ) ) . '</span></p>';
 		echo '<ul class="paperwing-files">';
 		$formats = Settings::formats();
 		foreach ( Documents::available( $m ) as $f ) {
@@ -123,8 +133,8 @@ class Admin_Order {
 			echo '<p class="paperwing-ok">' . esc_html__( 'All checks passed.', 'paperwing' ) . '</p>';
 		}
 		echo '<p class="paperwing-total">' . esc_html__( 'Total', 'paperwing' ) . ' <strong>' . esc_html( Model::money( $m['totals']['inclusive'] ) . ' ' . $m['currency'] ) . '</strong></p>';
-		self::button( $order, 'rebuild', __( 'Rebuild from order', 'paperwing' ), '' );
-		echo '<p class="description">' . esc_html__( 'Rebuild reads the order and your settings again. The number and date stay the same.', 'paperwing' ) . '</p>';
+		self::button( $order, 'rebuild', __( 'Rebuild from order', 'paperwing' ), 'cb-btn--secondary' );
+		echo '<p class="cb-hint">' . esc_html__( 'Rebuild reads the order and your settings again. The number and date stay the same.', 'paperwing' ) . '</p>';
 		/**
 		 * Fires at the end of the e-invoice box (Pro adds sending and status here).
 		 *
@@ -165,7 +175,7 @@ class Admin_Order {
 			),
 			'paperwing_order_' . $order->get_id()
 		);
-		echo '<p><a class="button ' . esc_attr( $css ) . '" href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></p>';
+		echo '<p><a class="' . esc_attr( trim( 'cb-btn cb-btn--sm ' . $css ) ) . '" href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></p>';
 	}
 
 	/**

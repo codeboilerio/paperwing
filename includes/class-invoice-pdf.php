@@ -80,6 +80,9 @@ class Invoice_Pdf {
 		}
 		$fmt = isset( $this->m['display']['date_format'] ) ? $this->m['display']['date_format'] : 'Y-m-d';
 		$ts  = strtotime( $ymd . ' 12:00:00 UTC' );
+		if ( false === $ts ) {
+			return '';
+		}
 		return function_exists( 'date_i18n' ) ? date_i18n( $fmt, $ts ) : gmdate( $fmt, $ts );
 	}
 

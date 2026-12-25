@@ -24,7 +24,7 @@ define( 'PAPERWING_FILE', __FILE__ );
 define( 'PAPERWING_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PAPERWING_URL', plugin_dir_url( __FILE__ ) );
 
-foreach ( array( 'model', 'xml', 'endpoint', 'ubl', 'cii', 'font', 'pdf', 'invoice-pdf', 'settings', 'numbering', 'order-source', 'fields', 'documents', 'admin-order', 'account', 'emails', 'settings-page', 'plugin' ) as $paperwing_part ) {
+foreach ( array( 'model', 'xml', 'endpoint', 'ubl', 'cii', 'font', 'pdf', 'invoice-pdf', 'settings', 'numbering', 'order-source', 'fields', 'documents', 'admin-ui', 'admin-order', 'account', 'emails', 'settings-page', 'plugin' ) as $paperwing_part ) {
 	require_once PAPERWING_DIR . 'includes/class-' . $paperwing_part . '.php';
 }
 unset( $paperwing_part );

@@ -1,6 +1,9 @@
-/* Paperwing settings page, on top of the Codeboiler UI kit. */
+/* Paperwing screens, on top of the Codeboiler UI kit (no overrides for fields, switches or buttons). */
 .paperwing-wrap .cb { max-width: 1040px; margin-top: 16px; }
-.paperwing-wrap .paperwing-head { margin: 0 0 24px; }
-.paperwing-wrap .paperwing-head .cb-muted { margin-top: 6px; max-width: 70ch; }
-.paperwing-wrap .cb-alert { margin: 0 0 20px; }
+.paperwing-wrap .cb-alert { margin: 0 0 var(--cb-5); }
+.paperwing-wrap .paperwing-support { margin-top: var(--cb-6); }
 .paperwing-wrap .cb-form-sec { scroll-margin-top: 48px; }
+.paperwing-wrap .cb { padding-bottom: 96px; }
+.paperwing-savebar .paperwing-dirty { display: none; }
+.paperwing-wrap:has(form.is-dirty) .paperwing-savebar .paperwing-dirty { display: inline-flex; }
+.paperwing-wrap:has(form.is-dirty) .paperwing-savebar .paperwing-saved { display: none; }

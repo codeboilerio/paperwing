@@ -65,7 +65,7 @@ class Settings {
 	public static function legal_schemes() {
 		return array(
 			''     => __( 'None or other', 'paperwing' ),
-			'0208' => __( 'Belgium: enterprise number (KBO/BCE)', 'paperwing' ),
+			'0208' => __( 'Belgium: KBO/BCE number', 'paperwing' ),
 			'0002' => __( 'France: SIREN', 'paperwing' ),
 			'0009' => __( 'France: SIRET', 'paperwing' ),
 			'0106' => __( 'Netherlands: KvK number', 'paperwing' ),
