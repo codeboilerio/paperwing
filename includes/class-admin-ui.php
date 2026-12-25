@@ -37,7 +37,7 @@ class Admin_UI {
 	public static function open( $product, $title, $desc, $actions = '' ) {
 		echo '<div class="wrap paperwing-wrap"><div class="cb" data-theme="light">';
 		echo '<header class="cb-header"><div class="cb-header__main">';
-		echo '<span class="cb-eyebrow">{ ' . esc_html( $product ) . ' }</span>';
+		echo '<span class="cb-eyebrow">' . esc_html( $product ) . '</span>';
 		echo '<div class="cb-header__title"><h1 class="cb-h1">' . esc_html( $title ) . '</h1></div>';
 		echo '<p class="cb-header__meta">' . esc_html( $desc ) . '</p></div>';
 		if ( '' !== $actions ) {
