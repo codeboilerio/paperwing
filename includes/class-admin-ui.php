@@ -57,4 +57,28 @@ class Admin_UI {
 		echo '<p class="cb-muted paperwing-support">' . esc_html__( 'Questions or a problem?', 'paperwing' ) . ' <a href="mailto:support@codeboiler.io">' . esc_html__( 'Email Codeboiler support', 'paperwing' ) . '</a></p>';
 		echo '</div></div>';
 	}
+
+	/**
+	 * A stored date in the site's date format, or '' when it is empty or unreadable (never 1 January 1970).
+	 *
+	 * @param mixed $value Date string, e.g. Y-m-d.
+	 * @return string
+	 */
+	public static function date( $value ) {
+		if ( ! is_string( $value ) || '' === trim( $value ) ) {
+			return '';
+		}
+		$ts = strtotime( $value );
+		return false === $ts ? '' : date_i18n( get_option( 'date_format' ), $ts );
+	}
+
+	/**
+	 * A stored list without empty entries: (array) '' is array( '' ), which would count as one value.
+	 *
+	 * @param mixed $value Stored value.
+	 * @return array
+	 */
+	public static function filled( $value ) {
+		return array_values( array_filter( array_map( 'strval', (array) $value ), 'strlen' ) );
+	}
 }

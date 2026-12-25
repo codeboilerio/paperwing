@@ -18,6 +18,14 @@ if ( ! function_exists( '__' ) ) {
 	function apply_filters( $hook, $value ) { return $value; }
 }
 
+if ( ! function_exists( 'get_option' ) ) {
+	function get_option( $key ) { return 'date_format' === $key ? 'F j, Y' : ''; }
+}
+if ( ! function_exists( 'date_i18n' ) ) {
+	function date_i18n( $format, $ts ) { return gmdate( $format, $ts ); }
+}
+
+require_once PAPERWING_DIR . 'includes/class-admin-ui.php';
 require_once PAPERWING_DIR . 'includes/class-model.php';
 require_once PAPERWING_DIR . 'includes/class-xml.php';
 require_once PAPERWING_DIR . 'includes/class-ubl.php';

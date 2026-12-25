@@ -80,8 +80,7 @@ class Admin_Order {
 				echo '<p>' . esc_html__( 'This order does not get an e-invoice.', 'paperwing' ) . '</p></div>';
 				return;
 			}
-			// (array) '' is array( '' ): drop empty entries so an unticked setting never shows an empty status.
-			$statuses = array_map( 'wc_get_order_status_name', array_filter( (array) Settings::get( 'issue_on' ), 'strlen' ) );
+			$statuses = array_map( 'wc_get_order_status_name', Admin_UI::filled( Settings::get( 'issue_on' ) ) );
 			if ( $statuses ) {
 				echo '<p>' . esc_html(
 					sprintf(
@@ -98,7 +97,7 @@ class Admin_Order {
 			return;
 		}
 		$m = Model::finalize( $rec['model'] );
-		echo '<p class="paperwing-num"><strong>' . esc_html( $rec['number'] ) . '</strong> <span>' . esc_html( ! empty( $rec['date'] ) && strtotime( $rec['date'] ) ? date_i18n( get_option( 'date_format' ), strtotime( $rec['date'] ) ) : '' ) . '</span></p>';
+		echo '<p class="paperwing-num"><strong>' . esc_html( $rec['number'] ) . '</strong> <span>' . esc_html( Admin_UI::date( isset( $rec['date'] ) ? $rec['date'] : '' ) ) . '</span></p>';
 		echo '<ul class="paperwing-files">';
 		$formats = Settings::formats();
 		foreach ( Documents::available( $m ) as $f ) {

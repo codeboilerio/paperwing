@@ -3,3 +3,7 @@
 .paperwing-wrap .cb-alert { margin: 0 0 var(--cb-5); }
 .paperwing-wrap .paperwing-support { margin-top: var(--cb-6); }
 .paperwing-wrap .cb-form-sec { scroll-margin-top: 48px; }
+.paperwing-wrap .cb { padding-bottom: 96px; }
+.paperwing-savebar .paperwing-dirty { display: none; }
+.paperwing-wrap:has(form.is-dirty) .paperwing-savebar .paperwing-dirty { display: inline-flex; }
+.paperwing-wrap:has(form.is-dirty) .paperwing-savebar .paperwing-saved { display: none; }

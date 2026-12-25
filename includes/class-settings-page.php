@@ -178,8 +178,8 @@ class Settings_Page {
 						__( 'Business buyer in another EU country', 'paperwing' ),
 						__( 'When the buyer gave a VAT ID and you charged no VAT.', 'paperwing' ),
 						array(
-							'K'  => __( 'Intra-community supply of goods (K)', 'paperwing' ),
-							'AE' => __( 'Reverse charge, e.g. services (AE)', 'paperwing' ),
+							'K'  => __( 'Goods to another EU country (K)', 'paperwing' ),
+							'AE' => __( 'Reverse charge (AE)', 'paperwing' ),
 						),
 					),
 					'zero_default'          => array(
@@ -244,7 +244,7 @@ class Settings_Page {
 		if ( $missing ) {
 			echo '<div class="cb-alert cb-alert--info" role="note"><div class="cb-alert__body"><strong>' . esc_html__( 'Before your first invoice', 'paperwing' ) . '</strong>' . esc_html( implode( ' ', $missing ) ) . '</div></div>';
 		}
-		echo '<form class="cb-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" data-cb-dirty novalidate>';
+		echo '<form class="cb-form" id="paperwing-settings-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" data-cb-dirty novalidate>';
 		echo '<input type="hidden" name="action" value="paperwing_save">';
 		wp_nonce_field( 'paperwing_save' );
 		foreach ( self::sections() as $id => $sec ) {
@@ -279,8 +279,11 @@ class Settings_Page {
 		 * @param array $s Settings.
 		 */
 		do_action( 'paperwing_settings_sections', $s );
-		echo '<div class="cb-savebar"><span class="cb-savebar__msg">' . esc_html__( 'You have unsaved changes', 'paperwing' ) . '</span><button type="reset" class="cb-btn cb-btn--ghost">' . esc_html__( 'Discard', 'paperwing' ) . '</button><button type="submit" class="cb-btn cb-btn--save">' . esc_html__( 'Save changes', 'paperwing' ) . '</button></div>';
+		// The kit's script drives this hidden bar: it marks the form dirty and warns before leaving with unsaved changes.
+		echo '<div class="cb-savebar" hidden></div>';
 		echo '</form>';
+		// Save stays visible on this long page; the message and Discard follow the form's dirty state.
+		echo '<div class="cb-savebar is-shown paperwing-savebar"><span class="cb-savebar__msg"><span class="paperwing-saved">' . esc_html__( 'No unsaved changes', 'paperwing' ) . '</span><span class="paperwing-dirty">' . esc_html__( 'You have unsaved changes', 'paperwing' ) . '</span></span><button type="reset" form="paperwing-settings-form" class="cb-btn cb-btn--ghost paperwing-dirty">' . esc_html__( 'Discard', 'paperwing' ) . '</button><button type="submit" form="paperwing-settings-form" class="cb-btn cb-btn--save">' . esc_html__( 'Save changes', 'paperwing' ) . '</button></div>';
 		Admin_UI::close();
 	}
 
