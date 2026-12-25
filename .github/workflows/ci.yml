@@ -133,3 +133,61 @@ jobs:
       - uses: wordpress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
         with:
           build-dir: './dist/paperwing'
+
+  clean-install:
+    name: Clean install of the built zip (WordPress + WooCommerce)
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wp
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -proot" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: wp-cli
+          extensions: mysqli, dom, zip, mbstring
+      - name: Build the zip exactly as it ships
+        run: git archive --format=zip --prefix=paperwing/ -o "$RUNNER_TEMP/paperwing.zip" HEAD
+      - name: Fresh WordPress with WooCommerce (no local copy of the plugin)
+        run: |
+          mkdir "$RUNNER_TEMP/site" && cd "$RUNNER_TEMP/site"
+          wp core download --quiet
+          wp config create --dbname=wp --dbuser=root --dbpass=root --dbhost=127.0.0.1 --quiet
+          wp core install --url=http://127.0.0.1:8080 --title="CI Shop" --admin_user=ci --admin_password=ci-only --admin_email=ci@example.invalid --skip-email --quiet
+          wp plugin install woocommerce --activate --quiet
+          wp theme install storefront --activate --quiet
+          wp wc product create --name="Test Poster" --type=simple --regular_price=25 --user=ci > /dev/null
+      - name: Install and activate the built zip
+        working-directory: ${{ runner.temp }}/site
+        run: |
+          wp plugin install "$RUNNER_TEMP/paperwing.zip" --activate
+          wp plugin is-active paperwing
+          test ! -e wp-content/plugins/paperwing/tests
+          test ! -e wp-content/plugins/paperwing/art
+      - name: The plugin works after install
+        working-directory: ${{ runner.temp }}/site
+        run: |
+          wp eval 'foreach ( array( "Paperwing\\Settings", "Paperwing\\Admin_UI", "Paperwing\\Documents" ) as $c ) { if ( ! class_exists( $c ) ) { echo "missing $c\n"; exit( 1 ); } } echo "classes loaded\n";'
+          wp eval 'if ( "" !== Paperwing\Admin_UI::date( "" ) ) { exit( 1 ); } echo "empty date stays empty\n";'
+          php -S 127.0.0.1:8080 > server.log 2>&1 &
+          sleep 2
+          curl -sf "http://127.0.0.1:8080/?post_type=product" -o shop.html
+          if grep -qiE 'fatal error|warning:' shop.html server.log; then echo "PHP errors"; exit 1; fi
+          echo "shop renders, no PHP errors"
+      - name: Deactivate and uninstall cleanly
+        working-directory: ${{ runner.temp }}/site
+        run: |
+          wp option patch insert paperwing_settings delete_data yes || wp option update paperwing_settings '{"delete_data":"yes"}' --format=json
+          wp plugin deactivate paperwing
+          wp plugin uninstall paperwing
+          test -z "$(wp option get paperwing_settings 2>/dev/null)"
