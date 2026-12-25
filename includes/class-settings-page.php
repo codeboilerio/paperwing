@@ -50,10 +50,8 @@ class Settings_Page {
 		if ( 'woocommerce_page_' . self::SLUG !== $hook ) {
 			return;
 		}
-		$kit = PAPERWING_URL . 'assets/codeboiler-ui/';
-		wp_enqueue_style( 'paperwing-cb-ui', $kit . 'codeboiler-ui.css', array(), '0.1.0' );
+		Admin_UI::enqueue();
 		wp_enqueue_style( 'paperwing-settings', PAPERWING_URL . 'assets/admin/settings.css', array( 'paperwing-cb-ui' ), PAPERWING_VERSION );
-		wp_enqueue_script( 'paperwing-cb-ui', $kit . 'codeboiler-ui.js', array(), '0.1.0', true );
 	}
 
 	/**
@@ -238,9 +236,7 @@ class Settings_Page {
 		$s['next_number'] = Numbering::peek();
 		$saved            = isset( $_GET['saved'] ) ? sanitize_key( $_GET['saved'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
 
-		echo '<div class="wrap paperwing-wrap"><div class="cb" data-theme="light">';
-		echo '<header class="paperwing-head"><h1 class="cb-h1">' . esc_html__( 'E-invoices', 'paperwing' ) . '</h1>';
-		echo '<p class="cb-muted">' . esc_html__( 'Every order becomes an EN 16931 invoice: a PDF with ZUGFeRD / Factur-X data, Peppol BIS 3.0 and XRechnung XML.', 'paperwing' ) . '</p></header>';
+		Admin_UI::open( 'Paperwing', __( 'E-invoices', 'paperwing' ), __( 'Every order becomes an EN 16931 invoice: a PDF with ZUGFeRD / Factur-X data, Peppol BIS 3.0 and XRechnung XML.', 'paperwing' ) );
 		if ( '1' === $saved ) {
 			echo '<div class="cb-alert cb-alert--ok" role="status"><div class="cb-alert__body"><strong>' . esc_html__( 'Settings saved.', 'paperwing' ) . '</strong>' . esc_html__( 'New invoices use them. Use Rebuild on an order to apply them to an issued invoice.', 'paperwing' ) . '</div></div>';
 		}
@@ -284,7 +280,8 @@ class Settings_Page {
 		 */
 		do_action( 'paperwing_settings_sections', $s );
 		echo '<div class="cb-savebar"><span class="cb-savebar__msg">' . esc_html__( 'You have unsaved changes', 'paperwing' ) . '</span><button type="reset" class="cb-btn cb-btn--ghost">' . esc_html__( 'Discard', 'paperwing' ) . '</button><button type="submit" class="cb-btn cb-btn--save">' . esc_html__( 'Save changes', 'paperwing' ) . '</button></div>';
-		echo '</form></div></div>';
+		echo '</form>';
+		Admin_UI::close();
 	}
 
 	/**

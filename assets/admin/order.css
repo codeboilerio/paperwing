@@ -1,18 +1,21 @@
-/* Paperwing: order screen box and orders list. Colours from WordPress admin, no brown. */
-.paperwing-box p { margin: 0 0 8px; }
-.paperwing-num strong { font-size: 14px; }
-.paperwing-num span { color: #50575e; margin-left: 4px; }
-.paperwing-files { margin: 0 0 10px; }
-.paperwing-files li { display: flex; gap: 8px; align-items: baseline; margin: 0 0 4px; }
-.paperwing-warn { color: #b32d2e; font-weight: 600; font-size: 12px; }
-.paperwing-checks { margin: 0 0 10px; padding: 8px 10px; background: #f6f7f7; border-left: 3px solid #b32d2e; }
-.paperwing-checks li { margin: 0 0 6px; line-height: 1.4; }
+/* Paperwing: e-invoice box on the order screen (inside .cb, kit tokens) and the orders list column. */
+.paperwing-box p { margin: 0 0 var(--cb-2); }
+.paperwing-num strong { font-size: var(--cb-fs-body); }
+.paperwing-num span { color: var(--cb-text-2); margin-left: var(--cb-1); }
+.paperwing-files { margin: 0 0 var(--cb-3); padding: 0; list-style: none; }
+.paperwing-files li { display: flex; gap: var(--cb-2); align-items: baseline; margin: 0 0 var(--cb-1); }
+.paperwing-warn { color: var(--cb-err); font-weight: 600; font-size: var(--cb-fs-xs); }
+.paperwing-checks { margin: 0 0 var(--cb-3); padding: var(--cb-2) var(--cb-3); list-style: none; background: var(--cb-sunken); border-left: 3px solid var(--cb-err); border-radius: var(--cb-r-sm); }
+.paperwing-checks li { margin: 0 0 var(--cb-2); line-height: 1.4; }
 .paperwing-checks li:last-child { margin-bottom: 0; }
-.paperwing-checks .paperwing-warning { color: #1d2327; }
-.paperwing-checks code { font-size: 11px; padding: 0 3px; background: #fff; }
-.paperwing-ok { color: #00a32a; font-weight: 600; }
-.paperwing-total { border-top: 1px solid #dcdcde; padding-top: 8px; }
-.paperwing-none { color: #8c8f94; }
+.paperwing-checks .paperwing-warning { color: var(--cb-text); }
+.paperwing-checks code { font-family: var(--cb-mono); font-size: var(--cb-fs-xs); padding: 0 3px; background: var(--cb-surface); }
+.paperwing-ok { color: var(--cb-ok); font-weight: 600; }
+.paperwing-total { border-top: 1px solid var(--cb-line); padding-top: var(--cb-2); }
+.paperwing-box .cb-hint { display: block; }
+
+/* Orders list: outside our box, so no kit colours; WooCommerce's own text colour, dimmed. */
+.paperwing-none { opacity: 0.6; }
 .column-paperwing { width: 10ch; }
 
 /* Amounts line up. */
