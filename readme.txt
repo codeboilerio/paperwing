@@ -1,5 +1,5 @@
 === Einvoy – EU E-Invoices for WooCommerce ===
-Contributors: codeboiler
+Contributors: codeboilerio
 Tags: e-invoice, zugferd, xrechnung, peppol, factur-x
 Requires at least: 6.5
 Tested up to: 7.2
