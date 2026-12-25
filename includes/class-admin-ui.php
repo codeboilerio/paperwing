@@ -27,30 +27,34 @@ class Admin_UI {
 	}
 
 	/**
-	 * Open a page: .wrap > .cb, then the header.
+	 * Open a page: .wrap, WordPress notices, then .cb with the approved page header.
 	 *
-	 * @param string $product Product label, e.g. Paperwing or Paperwing Pro.
+	 * @param string $product Eyebrow, e.g. Paperwing or Paperwing Pro.
 	 * @param string $title   Page title.
-	 * @param string $desc    One-line description.
-	 * @param string $actions Escaped HTML for the main action, shown on the right.
+	 * @param string $desc    One line saying what this screen is for.
+	 * @param string $action  Escaped HTML for the one main button, or ''.
+	 * @param array  $notice  Optional [ 'success'|'error', message ], shown as a WordPress notice.
 	 */
-	public static function open( $product, $title, $desc, $actions = '' ) {
-		echo '<div class="wrap paperwing-wrap"><div class="cb" data-theme="light">';
-		echo '<header class="cb-header"><div class="cb-header__main">';
+	public static function open( $product, $title, $desc, $action = '', $notice = array() ) {
+		echo '<div class="wrap paperwing-wrap"><hr class="wp-header-end">';
+		if ( is_array( $notice ) && 2 === count( $notice ) ) {
+			$ok = 'success' === $notice[0];
+			echo '<div class="notice notice-' . ( $ok ? 'success' : 'error' ) . '" role="' . ( $ok ? 'status' : 'alert' ) . '"><p>' . esc_html( $notice[1] ) . '</p></div>';
+		}
+		echo '<div class="cb" data-theme="light"><header class="cb-pagehead paperwing-head"><div>';
 		echo '<span class="cb-eyebrow">' . esc_html( $product ) . '</span>';
-		echo '<div class="cb-header__title"><h1 class="cb-h1">' . esc_html( $title ) . '</h1></div>';
-		echo '<p class="cb-header__meta">' . esc_html( $desc ) . '</p></div>';
-		if ( '' !== $actions ) {
-			echo '<div class="cb-header__actions">' . $actions . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the caller.
+		echo '<h1 class="cb-h1">' . esc_html( $title ) . '</h1><p>' . esc_html( $desc ) . '</p></div>';
+		if ( '' !== $action ) {
+			echo '<div class="cb-row">' . wp_kses_post( $action ) . '</div>';
 		}
 		echo '</header>';
 	}
 
 	/**
-	 * Close a page with the support link.
+	 * Close a page with the support line.
 	 */
 	public static function close() {
-		echo '<p class="cb-sm cb-muted paperwing-support">' . esc_html__( 'Questions or a problem:', 'paperwing' ) . ' <a class="cb-link" href="mailto:support@codeboiler.io">support@codeboiler.io</a></p>';
+		echo '<p class="cb-muted paperwing-support">' . esc_html__( 'Questions or a problem?', 'paperwing' ) . ' <a href="mailto:support@codeboiler.io">' . esc_html__( 'Email Codeboiler support', 'paperwing' ) . '</a></p>';
 		echo '</div></div>';
 	}
 }

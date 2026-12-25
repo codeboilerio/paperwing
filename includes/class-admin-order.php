@@ -80,20 +80,25 @@ class Admin_Order {
 				echo '<p>' . esc_html__( 'This order does not get an e-invoice.', 'paperwing' ) . '</p></div>';
 				return;
 			}
-			$statuses = array_map( 'wc_get_order_status_name', (array) Settings::get( 'issue_on' ) );
-			echo '<p>' . esc_html(
-				sprintf(
-					/* translators: %s: order statuses, comma separated. */
-					__( 'No invoice yet. One is issued when the order becomes %s.', 'paperwing' ),
-					implode( ', ', $statuses )
-				)
-			) . '</p>';
+			// (array) '' is array( '' ): drop empty entries so an unticked setting never shows an empty status.
+			$statuses = array_map( 'wc_get_order_status_name', array_filter( (array) Settings::get( 'issue_on' ), 'strlen' ) );
+			if ( $statuses ) {
+				echo '<p>' . esc_html(
+					sprintf(
+						/* translators: %s: order statuses, comma separated. */
+						__( 'No invoice yet. One is issued when the order becomes %s.', 'paperwing' ),
+						implode( ', ', $statuses )
+					)
+				) . '</p>';
+			} else {
+				echo '<p>' . esc_html__( 'No invoice yet. Automatic issuing is off, so issue it here.', 'paperwing' ) . '</p>';
+			}
 			self::button( $order, 'issue', __( 'Issue invoice now', 'paperwing' ), '' );
 			echo '</div>';
 			return;
 		}
 		$m = Model::finalize( $rec['model'] );
-		echo '<p class="paperwing-num"><strong>' . esc_html( $rec['number'] ) . '</strong> <span>' . esc_html( date_i18n( get_option( 'date_format' ), strtotime( $rec['date'] ) ) ) . '</span></p>';
+		echo '<p class="paperwing-num"><strong>' . esc_html( $rec['number'] ) . '</strong> <span>' . esc_html( ! empty( $rec['date'] ) && strtotime( $rec['date'] ) ? date_i18n( get_option( 'date_format' ), strtotime( $rec['date'] ) ) : '' ) . '</span></p>';
 		echo '<ul class="paperwing-files">';
 		$formats = Settings::formats();
 		foreach ( Documents::available( $m ) as $f ) {

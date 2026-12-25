@@ -191,6 +191,43 @@ html.cb, .cb body, body.cb { background: var(--cb-canvas); margin: 0; }
 .cb-skip { position: absolute; left: var(--cb-4); top: -60px; z-index: 200; padding: 10px 16px; border-radius: var(--cb-pill); background: var(--cb-primary); color: var(--cb-on-primary); font-weight: 700; text-decoration: none; transition: top var(--cb-t) var(--cb-ease); }
 .cb-skip:focus-visible { top: var(--cb-3); box-shadow: var(--cb-ring); outline: none; }
 
+/* ── WordPress admin guard ─────────────────────────────────────────
+   wp-admin's forms.css and common.css style input[type=text], select, textarea, checkboxes, a:focus, p and .wrap h1
+   with selectors as strong as the kit's own (up to 0,2,2), and they load first, so on a WordPress screen they won.
+   Each rule here re-states the value the kit already ends up with, one class higher and under .cb. It sits before the
+   kit's components on purpose: their own later states and contexts (hover, error, groups, .cb-copy …) still win.
+   Outside WordPress nothing competes, so the kit computes exactly as before. */
+:where(.cb) p { font-size: inherit; line-height: inherit; }   /* 0,0,1: beats wp-admin's p, loses to every kit class */
+:where(.cb) h1, :where(.cb) h2, :where(.cb) h3, :where(.cb) h4 { color: inherit; }
+/* .wrap h1 / .wrap h2 (0,1,1) only exist in wp-admin, so this one is scoped to it (body.wp-core-ui) */
+.wp-core-ui .cb .cb-h1, .wp-core-ui .cb .cb-h2, .wp-core-ui .cb .cb-h3 { margin: 0; padding: 0; font-weight: 700; }
+.wp-core-ui .cb .cb-h1 { font-size: var(--cb-fs-h1); line-height: 1.15; }
+.wp-core-ui .cb .cb-h2 { font-size: var(--cb-fs-h2); line-height: 1.25; }
+.wp-core-ui .cb .cb-h3 { font-size: var(--cb-fs-h3); line-height: 1.35; }
+@media (max-width: 640px) { .wp-core-ui .cb .cb-h1 { font-size: 24px; } }
+.cb a:focus { box-shadow: none; }
+.cb :where(a:not([class])):hover, .cb :where(a:not([class])):active, .cb :where(a:not([class])):focus { color: var(--cb-link); }
+.cb a.cb-btn, .cb a.cb-btn:hover, .cb a.cb-btn:focus, .cb a.cb-btn:active { color: var(--b-fg); }
+.cb a.cb-btn:focus-visible { outline: none; box-shadow: var(--cb-ring); }
+.cb .cb-input, .cb .cb-textarea, .cb .cb-native-select {
+  -webkit-appearance: none; appearance: none; display: block; width: 100%; max-width: none; height: auto; margin: 0;
+  background-color: var(--cb-surface); color: var(--cb-text); border: 1px solid var(--cb-field-bd); border-radius: var(--cb-r-ctl);
+  box-shadow: none; font: 400 14px/22px var(--cb-font); letter-spacing: var(--cb-track-body); }
+.cb .cb-input { min-height: var(--cb-h); padding: 0 var(--cb-4) 0 var(--cb-3); }
+.cb .cb-textarea { min-height: 112px; padding: var(--cb-3) var(--cb-4); }
+.cb .cb-native-select { min-height: var(--cb-h); padding: 0 44px 0 var(--cb-3); cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235D6470' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 18px; }
+@media (max-width: 640px) { .cb .cb-input, .cb .cb-textarea, .cb .cb-native-select { font-size: 16px; } }
+.cb .cb-native-select:hover { color: var(--cb-text); border-color: var(--cb-text-3); }
+.cb .cb-input:focus, .cb .cb-textarea:focus, .cb .cb-native-select:focus {
+  color: var(--cb-text); border-color: var(--cb-field-bd); box-shadow: none; outline: 2px solid var(--cb-focus); outline-offset: 1px; }
+.cb .cb-native-select:focus:not(:focus-visible) { outline: none; }
+.cb .cb-input[aria-invalid="true"]:focus, .cb .cb-textarea[aria-invalid="true"]:focus { border-color: var(--cb-err); box-shadow: 0 0 0 1px var(--cb-err); }
+.cb .cb-check input, .cb .cb-switch input { -webkit-appearance: none; appearance: none; min-width: 0; margin: 0; padding: 0; box-shadow: none; vertical-align: middle; }
+.cb .cb-switch input { border-width: 0; }
+.cb .cb-check input::before, .cb .cb-switch input::before,
+.cb .cb-check input:checked::before, .cb .cb-switch input:checked::before { content: none; display: none; }
+
 /* ── Buttons ──────────────────────────────────────────────────────── */
 .cb-btn {
   --b-bg: var(--cb-primary); --b-fg: var(--cb-on-primary); --b-bd: transparent; --b-hover: var(--cb-primary-hover); --b-press: var(--cb-primary-press);
@@ -268,7 +305,7 @@ html.cb, .cb body, body.cb { background: var(--cb-canvas); margin: 0; }
 .cb-check input { appearance: none; flex: none; width: 20px; height: 20px; margin: 0; border: 1.5px solid var(--cb-line-2); border-radius: 6px; background: var(--cb-surface); cursor: pointer; display: grid; place-content: center;
   transition: background-color var(--cb-t) var(--cb-ease), border-color var(--cb-t) var(--cb-ease); }
 .cb-check input[type="radio"] { border-radius: 50%; }
-.cb-check input::before, .cb-check input[type="checkbox"]:checked::before, .cb-check input[type="radio"]:checked::before { content: none; display: none; }
+.cb-check input::before, .cb-check input[type="checkbox"]:checked::before, .cb-check input[type="radio"]:checked::before { content: none; display: none; } /* WordPress core draws a tick in ::before (input[type=checkbox]:checked::before); the kit draws its own in ::after. Outside WordPress nothing uses ::before, so this is a no-op there. */
 .cb-check input::after { content: ""; width: 12px; height: 12px; transform: scale(0); transition: transform var(--cb-t) var(--cb-ease-out); background: var(--cb-on-primary);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat; }
