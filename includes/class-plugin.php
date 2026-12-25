@@ -58,9 +58,6 @@ class Plugin {
 	 */
 	public static function links( $links ) {
 		array_unshift( $links, '<a href="' . esc_url( Settings_Page::url() ) . '">' . esc_html__( 'Settings', 'einvoy' ) . '</a>' );
-		if ( ! defined( 'EINVOY_PRO_VERSION' ) ) {
-			$links[] = '<a href="https://codeboiler.io/wordpress/einvoy/" target="_blank" rel="noopener">' . esc_html__( 'Pro: send over Peppol', 'einvoy' ) . '</a>';
-		}
 		return $links;
 	}
 

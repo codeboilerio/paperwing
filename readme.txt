@@ -1,5 +1,5 @@
 === Einvoy – EU E-Invoices for WooCommerce ===
-Contributors: WPORG_USERNAME_PENDING
+Contributors: codeboiler
 Tags: e-invoice, zugferd, xrechnung, peppol, factur-x
 Requires at least: 6.5
 Tested up to: 7.2
@@ -46,7 +46,7 @@ Optional fields for the buyer's VAT ID, purchase order or Leitweg-ID, and Peppol
 
 **Einvoy Pro**
 
-Einvoy Pro sends invoices over the Peppol network through an access point you choose and pay per document, shows the delivery status on each order, turns refunds into credit notes, exports invoices in bulk and on a schedule, and adds number series for more than one store. Everything to create valid e-invoices is in this free plugin.
+Einvoy Pro is a separate add-on that is not available yet. It will send invoices over the Peppol network through an access point you choose and pay per document, show the delivery status on each order, turn refunds into credit notes, export invoices in bulk and on a schedule, and add number series for more than one store. Everything to create valid e-invoices is in this free plugin.
 
 **Not yet covered**
 
@@ -79,7 +79,7 @@ A Peppol invoice needs a Peppol address for you and for the buyer. Einvoy derive
 
 = Does Einvoy send data to anyone? =
 
-No. The free plugin creates the files on your server and sends nothing anywhere. Sending over Peppol is only in Einvoy Pro, through the access point account you set up.
+No. The free plugin creates the files on your server and sends nothing anywhere. Sending over Peppol will be part of Einvoy Pro, a separate add-on that is not available yet.
 
 = Does it work with HPOS? =
 

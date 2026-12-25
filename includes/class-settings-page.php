@@ -275,7 +275,7 @@ class Settings_Page {
 			echo '</div></div>';
 		}
 		if ( ! defined( 'EINVOY_PRO_VERSION' ) ) {
-			echo '<div class="cb-form-sec"><div class="cb-form-sec__head"><h2 class="cb-h3">' . esc_html__( 'Send over Peppol', 'einvoy' ) . '</h2><p>' . esc_html__( 'Einvoy Pro', 'einvoy' ) . '</p></div><div class="cb-form-sec__body"><p class="cb-sm">' . esc_html__( 'Einvoy Pro sends invoices to your buyers over the Peppol network through an access point you choose, shows the delivery status on each order, turns refunds into credit notes, and exports invoices in bulk.', 'einvoy' ) . '</p><p class="cb-sm"><a class="cb-link" href="https://codeboiler.io/wordpress/einvoy/" target="_blank" rel="noopener">' . esc_html__( 'About Einvoy Pro', 'einvoy' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'einvoy' ) . '</span></a></p></div></div>';
+			echo '<div class="cb-form-sec"><div class="cb-form-sec__head"><h2 class="cb-h3">' . esc_html__( 'Send over Peppol', 'einvoy' ) . '</h2><p>' . esc_html__( 'Einvoy Pro', 'einvoy' ) . '</p></div><div class="cb-form-sec__body"><p class="cb-sm">' . esc_html__( 'Einvoy Pro, a separate add-on that is not available yet, will send invoices to your buyers over the Peppol network through an access point you choose, show the delivery status on each order, turn refunds into credit notes, and export invoices in bulk.', 'einvoy' ) . '</p></div></div>';
 		}
 		/**
 		 * Fires after the free settings sections (Pro adds its own).

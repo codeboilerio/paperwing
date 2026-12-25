@@ -1,7 +1,6 @@
 <?php
 /**
  * Plugin Name:       Einvoy – EU E-Invoices for WooCommerce
- * Plugin URI:        https://codeboiler.io/wordpress/einvoy/
  * Description:       Turns every WooCommerce order into an EN 16931 e-invoice: Peppol BIS Billing 3.0, XRechnung (UBL and CII) and ZUGFeRD / Factur-X PDF/A-3.
  * Version:           0.1.0
  * Requires at least: 6.5
