@@ -25,7 +25,7 @@ access point, and adds credit notes, bulk and scheduled exports and a validation
 
 ## Support
 
-- Bug or feature request: [open an issue](https://github.com/codeboilerio/einvoy/issues)
+- Bug or feature request: [open an issue](https://github.com/codeboilerio/paperwing/issues)
 - Email: support@codeboiler.io
 - Security issue: please report privately via GitHub's security tab
 
